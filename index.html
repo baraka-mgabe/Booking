@@ -1,0 +1,3270 @@
+﻿<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="google" content="notranslate">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRDB Bank Plc | Job Application</title>
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
+
+  <style>
+    :root{
+      --navy:#0B2A4A;
+      --accent:#F5A623;
+      --green:#14A06B;
+      --light-green:#E3F6EE;
+      --bg:#F5F7FA;
+      --card:#fff;
+      --ink:#122033;
+      --muted:#5A6B80;
+      --line:#DDE4EC;
+      --header-bg:#14A06B;
+      --header-text:#ffffff;
+      --red:#DC2626;
+      --red-dark:#B91C1C;
+      --font:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
+      --header-offset:65px;
+    }
+
+    *{ box-sizing:border-box; margin:0; padding:0; }
+
+    html{
+      scroll-behavior:smooth;
+      font-size:16px;
+    }
+    html.text-small{ font-size:13px; }
+    html.text-large{ font-size:19px; }
+
+    body{
+      font-family:var(--font);
+      background:var(--bg);
+      color:var(--ink);
+      line-height:1.6;
+      padding-bottom:60px;
+      transition:background-color .3s ease, color .3s ease;
+    }
+
+    .wrap{ max-width:1040px; margin:0 auto; padding:0 20px; }
+
+    /* ===== BACKGROUND CANVAS ===== */
+    #bgCanvas{
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      display: block;
+      background: transparent;
+    }
+
+    body.dark-mode #bgCanvas{
+      background: #0F172A;
+    }
+
+    body.no-animation #bgCanvas{
+      display: none !important;
+    }
+
+    header,
+    .intro-section,
+    .contact-form-section,
+    .site-footer,
+    .settings-overlay,
+    .settings-panel{
+      position: relative;
+      z-index: 1;
+    }
+    .settings-overlay{ z-index: 200; }
+    .settings-panel{ z-index: 201; }
+
+    /* ===== SWAY LABEL ===== */
+    @keyframes swayLabel {
+      0%   { transform: translateX(6px); }
+      50%  { transform: translateX(-6px); }
+      100% { transform: translateX(6px); }
+    }
+
+    /* ===== HEADER (TOP BAR) ===== */
+    header{
+      position:sticky; top:0; z-index:100;
+      background:var(--header-bg);
+      color:var(--header-text);
+      box-shadow:0 4px 12px rgba(0,0,0,.12);
+      border-bottom:1px solid rgba(255,255,255,.15);
+      transition:background-color .3s ease;
+    }
+    nav{
+      display:flex; align-items:center; justify-content:space-between;
+      height:65px; position:relative;
+    }
+    .logo{
+      position:relative;
+      display:inline-flex;
+      align-items:center;
+      padding-left:44px;
+      min-height:40px;
+      font-weight:800;
+      text-decoration:none;
+      font-size:1.2rem;
+      color:#ffffff;
+      cursor:pointer;
+      line-height:1;
+    }
+    .logo-img{
+      position:absolute;
+      left:0;
+      top:50%;
+      transform:translateY(-50%);
+      width:34px;
+      height:34px;
+      object-fit:contain;
+      border-radius:6px;
+      display:block;
+      image-rendering:-webkit-optimize-contrast;
+      image-rendering:crisp-edges;
+    }
+
+    .nav-controls{
+      position:absolute;
+      right:0;
+      top:50%;
+      transform:translateY(-50%);
+      width:42px;
+      height:42px;
+      z-index:105;
+    }
+
+    #menuBtn{
+      position:relative;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      width:42px;
+      height:42px;
+      background:#ffffff;
+      border:none;
+      border-radius:8px;
+      padding:0;
+      color:var(--green);
+      box-shadow:0 2px 6px rgba(0,0,0,.12);
+      cursor:pointer;
+      transition:none;
+    }
+    #menuBtn:hover{
+      background:#F0FDF4;
+      transform:none;
+    }
+    #menuBtn svg{ width:26px; height:26px; stroke:var(--green); }
+    #menuBtn.active{
+      background:var(--red);
+    }
+    #menuBtn.active:hover{
+      background:var(--red-dark);
+    }
+    #menuBtn.active svg{ stroke:#ffffff; }
+    #menuBtn .icon-close{ display:none; }
+    #menuBtn.active .icon-menu{ display:none; }
+    #menuBtn.active .icon-close{ display:block; }
+
+    /* ===== WELCOME / INTRODUCTION SECTION ===== */
+    .intro-section{
+      position:relative; width:100%; margin:0;
+      overflow:hidden;
+      background:transparent;
+      scroll-margin-top:var(--header-offset);
+      transition:background-color .3s ease;
+    }
+    .intro-inner{
+      position:relative; z-index:2;
+      max-width:760px; margin:0 auto;
+      padding:44px 20px 20px;
+      text-align:left;
+      width:100%;
+    }
+
+    /* Stage inayoshikilia vipengele vitatu kwa absolute positioning */
+    .intro-header-stage{
+      position:relative;
+      width:100%;
+      height:280px;
+      margin-bottom:14px;
+    }
+
+    /* Blink dot — juu-kushoto, juu kabisa */
+    .intro-status{
+      position:absolute;
+      top:0;
+      left:0;
+      display:flex;
+      align-items:center;
+      z-index:2;
+    }
+    .intro-status .blink-dot{
+      width:12px; height:12px; border-radius:50%;
+      background:var(--green);
+      animation:introPulse 1.6s ease-out infinite;
+      flex-shrink:0;
+    }
+    @keyframes introPulse{
+      0%{ box-shadow:0 0 0 0 rgba(20,160,107,.75); }
+      70%{ box-shadow:0 0 0 12px rgba(20,160,107,0); }
+      100%{ box-shadow:0 0 0 0 rgba(20,160,107,0); }
+    }
+
+    /* 1. CRDB Bank Plc */
+    .intro-section h1{
+      position:absolute;
+      top:14px;
+      left:0;
+      right:0;
+      text-align:center;
+      text-transform:capitalize;
+      font-size:1.95rem;
+      font-weight:800;
+      line-height:1.18;
+      letter-spacing:-.5px;
+      color:var(--green);
+      margin:0;
+    }
+    .intro-section h1 span{
+      display:inline-block;
+    }
+
+    /* 2. Kadi ya anwani */
+    .intro-address-card{
+      position:absolute;
+      top:84px;
+      left:0;
+      right:0;
+      width:100%;
+      background:var(--card);
+      border:2px solid var(--line);
+      border-radius:16px;
+      padding:18px 26px;
+      box-shadow:0 6px 24px rgba(11,42,74,.06);
+      text-align:center;
+      transition:background-color .3s ease, border-color .3s ease;
+    }
+    .intro-address{
+      color:var(--muted);
+      font-size:.92rem;
+      line-height:1.6;
+      margin:0;
+    }
+    .intro-address span{
+      display:block;
+    }
+
+    /* 3. Available Job Vacancies */
+    .intro-subtitle{
+      position:absolute;
+      top:230px;
+      left:0;
+      right:0;
+      text-align:center;
+      text-transform:capitalize;
+      font-size:1.5rem;
+      font-weight:800;
+      color:var(--ink);
+      margin:0;
+      line-height:1.3;
+      letter-spacing:-.3px;
+      animation:swayLabel 4s ease-in-out infinite;
+    }
+
+    .job-block{
+      margin-bottom:24px;
+      padding-bottom:0;
+      border-bottom:none;
+    }
+    .job-block:last-child{
+      margin-bottom:0;
+    }
+    .job-block h3{
+      text-align:center;
+      text-transform:capitalize;
+      font-size:1.1rem;
+      font-weight:800;
+      color:var(--green);
+      margin-bottom:8px;
+    }
+    .job-block p{
+      text-align:center;
+      color:var(--muted);
+      font-size:.95rem;
+      line-height:1.72;
+      margin-bottom:0;
+    }
+
+    /* ===== APPLICATION FORM ===== */
+    .contact-form-section{
+      max-width:760px;
+      margin:0 auto;
+      padding-top:20px;
+      scroll-margin-top:var(--header-offset);
+    }
+    .contact-form-head{ margin-bottom:24px; }
+    .contact-form-head h2{
+      font-size:1.5rem; font-weight:800; color:var(--ink);
+      margin-bottom:6px; letter-spacing:-.3px;
+      display:block;
+      text-align:center;
+      text-transform:capitalize;
+      animation:swayLabel 4s ease-in-out infinite;
+    }
+    .contact-form-head p{
+      text-align:center;
+      color:var(--muted);
+      font-size:.95rem;
+      max-width:640px;
+      margin:0 auto;
+    }
+
+    .contact-form{
+      background:var(--card); border:2px solid var(--line);
+      border-radius:16px; padding:36px 40px;
+      box-shadow:0 6px 24px rgba(11,42,74,.06);
+      max-width:100%;
+      transition:background-color .3s ease, border-color .3s ease;
+    }
+    .form-group{ margin-bottom:22px; position:relative; }
+    .form-group label.field-label{
+      display:block; font-size:.95rem; font-weight:600;
+      color:var(--ink); margin-bottom:8px;
+    }
+
+    /* Ficha select na file halisi ili kutumia custom controls */
+    .sr-only-control{
+      position:absolute;
+      width:1px;
+      height:1px;
+      opacity:0;
+      pointer-events:none;
+    }
+
+    .form-group input.custom-text-input{
+      width:100%; font-family:var(--font);
+      font-size:.95rem; color:var(--ink);
+      background:#F8FAFC; border:1.5px solid var(--line);
+      border-radius:10px; padding:14px 16px;
+      outline:none;
+      appearance:none;
+      -webkit-appearance:none;
+      transition:border-color .25s, box-shadow .25s, background-color .25s;
+    }
+    .form-group input.custom-text-input[type="date"]{
+      cursor:pointer;
+      min-height:50px;
+    }
+    .form-group input.custom-text-input::placeholder{ color:#9AA9BC; }
+    .form-group input.custom-text-input:focus{
+      border-color:var(--green); background-color:#fff;
+      box-shadow:0 0 0 3px rgba(20,160,107,.15);
+    }
+    .form-group input.custom-text-input.invalid{
+      border-color:#E5484D; background-color:#FEF2F2;
+    }
+
+    /* ===== CUSTOM SELECT ===== */
+    .custom-select-wrap{
+      position:relative;
+      width:100%;
+    }
+    .custom-select-trigger{
+      position:relative;
+      width:100%;
+      min-height:52px;
+      font-family:var(--font);
+      font-size:.95rem;
+      font-weight:400;
+      color:var(--ink);
+      background:#F8FAFC;
+      border:1.5px solid var(--line);
+      border-radius:10px;
+      padding:14px 44px 14px 16px;
+      text-align:left;
+      cursor:pointer;
+      outline:none;
+      transition:border-color .25s, box-shadow .25s, background-color .25s;
+    }
+    .custom-select-trigger.placeholder-selected{
+      color:#9AA9BC;
+    }
+    .custom-select-trigger:focus,
+    .custom-select-wrap.open .custom-select-trigger{
+      border-color:var(--green);
+      background-color:#fff;
+      box-shadow:0 0 0 3px rgba(20,160,107,.15);
+    }
+    .custom-select-trigger.invalid{
+      border-color:#E5484D;
+      background-color:#FEF2F2;
+    }
+    .custom-select-trigger:disabled{
+      opacity:.65;
+      cursor:pointer;
+    }
+    .custom-select-label{
+      display:block;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      white-space:nowrap;
+    }
+    .custom-select-chevron{
+      position:absolute;
+      right:16px;
+      top:50%;
+      transform:translateY(-50%);
+      width:18px;
+      height:18px;
+      color:var(--muted);
+      transition:transform .2s ease;
+    }
+    .custom-select-wrap.open .custom-select-chevron{
+      transform:translateY(-50%) rotate(180deg);
+    }
+    .custom-select-dropdown{
+      display:none;
+      position:absolute;
+      top:calc(100% + 6px);
+      left:0;
+      right:0;
+      max-height:240px;
+      overflow-y:auto;
+      -webkit-overflow-scrolling:touch;
+      scrollbar-width:none;
+      -ms-overflow-style:none;
+      list-style:none;
+      background:var(--green);
+      border:none;
+      border-radius:10px;
+      box-shadow:0 12px 28px rgba(11,42,74,.18);
+      z-index:45;
+      padding:4px 0;
+    }
+    .custom-select-dropdown::-webkit-scrollbar{
+      display:none;
+      width:0;
+      height:0;
+    }
+    .custom-select-wrap.open .custom-select-dropdown{
+      display:block;
+    }
+    .custom-select-option{
+      padding:11px 16px;
+      font-size:.93rem;
+      color:#ffffff;
+      cursor:pointer;
+      transition:background-color .15s ease, color .15s ease;
+    }
+    .custom-select-option:hover,
+    .custom-select-option.is-focused{
+      background:#0F8256;
+      color:#ffffff;
+      font-weight:600;
+    }
+    .custom-select-option.is-selected{
+      background:#0B6A45;
+      color:#ffffff;
+      font-weight:700;
+    }
+
+    /* ===== CUSTOM FILE INPUT (HOVER ON CHOOSE FILE BUTTON ONLY) ===== */
+    .custom-file-dropzone{
+      position:relative;
+      display:block;
+      width:100%;
+      height:54px;
+      background:#F8FAFC;
+      border:1.5px solid var(--line);
+      border-radius:10px;
+      cursor:pointer;
+      overflow:hidden;
+      transition:border-color .2s, background-color .2s, box-shadow .2s;
+    }
+    .custom-file-dropzone.is-dragover{
+      border-color:var(--green);
+      background:#F0FDF4;
+    }
+    .custom-file-dropzone.invalid{
+      border-color:#E5484D;
+      background:#FEF2F2;
+    }
+    .custom-file-meta{
+      position:absolute;
+      left:16px;
+      right:134px;
+      top:50%;
+      transform:translateY(-50%);
+      font-size:.88rem;
+      color:#9AA9BC;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      white-space:nowrap;
+    }
+    .custom-file-badge{
+      position:absolute;
+      right:8px;
+      top:50%;
+      transform:translateY(-50%);
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      background:var(--green);
+      color:#fff;
+      font-size:.84rem;
+      font-weight:700;
+      padding:8px 14px;
+      border-radius:8px;
+      white-space:nowrap;
+      transition:background-color .2s ease, transform .2s ease, box-shadow .2s ease;
+    }
+    .custom-file-badge:hover{
+      background:#108055;
+      transform:translateY(calc(-50% - 1px));
+      box-shadow:0 4px 10px rgba(20,160,107,.24);
+    }
+
+    .payment-note{
+      margin-top:12px;
+      padding:14px 16px;
+      background:#F8FAFC;
+      border:1px solid var(--line);
+      border-left:4px solid var(--navy);
+      border-radius:10px;
+      font-size:.88rem;
+      color:var(--ink);
+      line-height:1.65;
+    }
+    .payment-note p{
+      margin-bottom:8px;
+    }
+    .payment-note ul{
+      list-style:none;
+      margin:8px 0 10px;
+      padding:0;
+    }
+    .payment-note li{
+      margin-bottom:4px;
+    }
+    .payment-note p:last-child{
+      margin-bottom:0;
+    }
+
+    .receipt-upload-box{
+      margin-top:14px;
+    }
+    .receipt-upload-box label.field-label{
+      display:block;
+      font-size:.92rem;
+      font-weight:600;
+      color:var(--ink);
+      margin-bottom:8px;
+    }
+
+    /* ===== SELECTED FILE LIST (ABSOLUTE POSITIONING BETWEEN SIZE & EXIT BTN) ===== */
+    .file-list{
+      list-style:none;
+      margin-top:8px;
+      padding:0;
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+    }
+    .file-list:empty{
+      display:none;
+    }
+    .file-list li{
+      position:relative;
+      min-height:38px;
+      font-size:.82rem;
+      font-weight:600;
+      color:var(--navy);
+      background:#F1F5F9;
+      border:1px solid var(--line);
+      border-radius:7px;
+      padding:8px 132px 8px 12px;
+      word-break:break-word;
+    }
+    .file-name{
+      display:block;
+      line-height:1.4;
+    }
+    .file-size{
+      position:absolute;
+      right:42px;
+      top:50%;
+      transform:translateY(-50%);
+      color:var(--muted);
+      font-weight:500;
+      font-size:.78rem;
+      white-space:nowrap;
+      pointer-events:none;
+    }
+    .remove-file-btn{
+      position:absolute;
+      right:8px;
+      top:50%;
+      transform:translateY(-50%);
+      width:24px;
+      height:24px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      border:none;
+      background:transparent;
+      color:var(--muted);
+      font-family:var(--font);
+      font-size:1rem;
+      font-weight:700;
+      line-height:1;
+      border-radius:5px;
+      cursor:pointer;
+      transition:color .15s, background-color .15s;
+    }
+    .remove-file-btn:hover{
+      color:#E5484D;
+      background:rgba(229,72,77,.12);
+    }
+
+    .submit-btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:10px; width:100%; background:var(--green); color:#fff;
+      font-family:var(--font); font-size:1rem; font-weight:700;
+      border:none; border-radius:10px; padding:16px 24px;
+      cursor:pointer;
+      transition:background-color .2s, transform .2s;
+      margin-top:8px;
+    }
+    .submit-btn:hover{ background:#108055; transform:translateY(-1px); }
+    .submit-btn:active{ transform:translateY(0); }
+
+    .form-status{
+      margin-top:16px; font-size:.92rem; font-weight:600;
+      text-align:center; min-height:22px;
+    }
+    .form-status.success{ color:var(--green); }
+    .form-status.error{ color:#E5484D; }
+
+    .contact-form.is-success{
+      border-color:var(--green);
+      box-shadow:0 0 0 3px rgba(20,160,107,.12);
+    }
+
+    .field-error{
+      display:block;
+      color:#E5484D;
+      font-size:.82rem;
+      font-weight:600;
+      margin-top:6px;
+      min-height:0;
+      line-height:1.4;
+      opacity:0;
+      transform:translateY(-4px);
+      transition:opacity .25s ease, transform .25s ease;
+    }
+    .field-error.show{
+      opacity:1;
+      transform:translateY(0);
+      min-height:18px;
+    }
+
+    .submit-btn:disabled{
+      background:#9AA9BC;
+      cursor:pointer;
+      transform:none;
+      opacity:.7;
+    }
+    .submit-btn:disabled:hover{
+      background:#9AA9BC;
+      transform:none;
+    }
+
+    .submit-btn .spinner{
+      width:16px; height:16px;
+      border:2px solid rgba(255,255,255,.35);
+      border-top-color:#fff;
+      border-radius:50%;
+      animation:spin .7s linear infinite;
+      display:inline-block;
+    }
+    @keyframes spin{ to{ transform:rotate(360deg); } }
+
+    /* ===== FOOTER ===== */
+    .site-footer{
+      position:relative;
+      z-index:1;
+      max-width:760px;
+      margin:44px auto 0;
+      padding:0 20px;
+    }
+    .footer-box{
+      background:var(--card);
+      border:2px solid var(--line);
+      border-radius:16px;
+      padding:28px 28px 24px;
+      box-shadow:0 6px 24px rgba(11,42,74,.06);
+      text-align:center;
+      transition:background-color .3s ease, border-color .3s ease;
+    }
+    .footer-brand-title{
+      font-size:1.5rem;
+      font-weight:800;
+      color:var(--green);
+      text-align:center;
+      line-height:1.3;
+      letter-spacing:-.3px;
+      margin-bottom:8px;
+    }
+    .footer-copy{
+      font-size:.88rem;
+      font-weight:600;
+      color:var(--muted);
+      text-align:center;
+      margin-bottom:6px;
+    }
+    .footer-simbanking-wrap{
+      text-align:center;
+      margin-bottom:20px;
+    }
+    .footer-simbanking-link{
+      font-size:.88rem;
+      font-weight:700;
+      color:var(--green);
+      text-decoration:none;
+      transition:color .2s ease;
+    }
+    .footer-simbanking-link:hover{
+      color:#108055;
+      text-decoration:underline;
+    }
+
+    .footer-svg-stage{
+      position:relative;
+      width:286px;
+      height:42px;
+      margin:0 auto 22px;
+    }
+    .footer-svg-link{
+      position:absolute;
+      top:0;
+      width:42px;
+      height:42px;
+      border-radius:10px;
+      background:#F8FAFC;
+      border:1px solid var(--line);
+      text-decoration:none;
+      transition:transform .2s ease, box-shadow .2s ease, background-color .2s ease;
+    }
+    .footer-svg-link.pos-1{ left:0; }
+    .footer-svg-link.pos-2{ left:61px; }
+    .footer-svg-link.pos-3{ left:122px; }
+    .footer-svg-link.pos-4{ left:183px; }
+    .footer-svg-link.pos-5{ left:244px; }
+
+    .footer-svg-link:hover{
+      transform:translateY(-3px);
+      box-shadow:0 6px 14px rgba(11,42,74,.12);
+    }
+    .footer-svg-link svg{
+      position:absolute;
+      top:50%;
+      left:50%;
+      transform:translate(-50%, -50%);
+      width:21px;
+      height:21px;
+    }
+
+    .footer-legal-list{
+      list-style:none;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      padding-top:16px;
+      border-top:1px solid var(--line);
+      text-align:center;
+    }
+    .footer-legal-list a{
+      font-size:.88rem;
+      font-weight:700;
+      color:var(--green);
+      text-decoration:none;
+      transition:color .2s ease;
+    }
+    .footer-legal-list a:hover{
+      color:#108055;
+      text-decoration:underline;
+    }
+
+    /* ============================================================
+       SETTINGS PANEL (FLOATING BOX)
+       ============================================================ */
+    .settings-overlay{
+      position:fixed; inset:0;
+      background:rgba(11,42,74,.45);
+      backdrop-filter:blur(4px);
+      -webkit-backdrop-filter:blur(4px);
+      opacity:0; visibility:hidden;
+      transition:opacity .3s ease, visibility .3s ease;
+      z-index:200;
+    }
+    .settings-overlay.open{ opacity:1; visibility:visible; }
+
+    .settings-panel{
+      position:fixed;
+      top:78px;
+      right:16px;
+      bottom:auto;
+      width:min(380px, calc(100% - 32px));
+      max-height:calc(100vh - 96px);
+      background:#E3F6EE;
+      border:1px solid #C9E9D8;
+      border-radius:16px;
+      box-shadow:0 16px 40px rgba(11,42,74,.22);
+      transform:translateX(calc(100% + 28px));
+      transition:transform .35s cubic-bezier(.22,.61,.36,1);
+      z-index:201;
+      display:flex;
+      flex-direction:column;
+      overflow:hidden;
+    }
+    .settings-panel.open{ transform:translateX(0); }
+
+    .settings-body{
+      padding:20px;
+      flex:1;
+      overflow-y:auto;
+      scrollbar-width:none;
+      -ms-overflow-style:none;
+      background:transparent;
+    }
+    .settings-body::-webkit-scrollbar{
+      display:none;
+      width:0;
+      height:0;
+    }
+    .settings-section{ margin-bottom:20px; }
+    .settings-section:last-child{ margin-bottom:0; }
+
+    .settings-section-label{
+      display:block;
+      font-size:.78rem; font-weight:800;
+      color:#0B2A4A;
+      margin-bottom:10px;
+      padding-left:2px;
+    }
+
+    .settings-card{
+      background:#fff;
+      border:1px solid #C9E9D8;
+      border-radius:14px;
+      overflow:hidden;
+      box-shadow:0 1px 3px rgba(20,160,107,.06);
+    }
+
+    .settings-row{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:16px;
+      padding:14px 16px;
+      cursor:pointer;
+      transition:background-color .2s;
+      position:relative;
+    }
+    .settings-row:not(:last-child)::after{
+      content:"";
+      position:absolute;
+      bottom:0; left:16px; right:16px;
+      height:1px;
+      background:#E3F6EE;
+    }
+    .settings-row:hover{ background:#E3F6EE; }
+
+    .settings-row-text{
+      flex:1;
+      display:flex; flex-direction:column; gap:3px;
+      min-width:0;
+    }
+    .settings-row-text strong{
+      font-size:.95rem; font-weight:700;
+      color:#0B2A4A;
+      letter-spacing:-.1px;
+    }
+
+    .toggle-btn{
+      position:relative;
+      width:42px; height:24px;
+      flex-shrink:0;
+      border:none;
+      border-radius:999px;
+      background:#CBD5E1;
+      cursor:pointer;
+      padding:0;
+      transition:background-color .3s ease;
+      -webkit-appearance:none;
+      appearance:none;
+      outline:none;
+    }
+    .toggle-btn::before{
+      content:"";
+      position:absolute;
+      left:3px; top:3px;
+      width:18px; height:18px;
+      background:#fff;
+      border-radius:50%;
+      transition:transform .3s ease;
+      box-shadow:0 2px 4px rgba(0,0,0,.15);
+    }
+    .toggle-btn.on{ background:#14A06B; }
+    .toggle-btn.on::before{ transform:translateX(18px); }
+
+    .segmented{
+      display:flex;
+      background:#fff;
+      border:1px solid #C9E9D8;
+      border-radius:12px;
+      padding:4px;
+      gap:4px;
+      position:relative;
+    }
+    .segmented button{
+      flex:1;
+      background:none;
+      border:none;
+      padding:10px 8px;
+      font-family:var(--font);
+      font-size:.85rem;
+      font-weight:700;
+      color:#5A6B80;
+      cursor:pointer;
+      border-radius:9px;
+      transition:all .25s ease;
+      letter-spacing:-.1px;
+    }
+    .segmented button:hover{
+      color:#334155;
+      background:rgba(227,246,238,.7);
+    }
+    .segmented button.active{
+      background:#E3F6EE;
+      color:#14A06B;
+      box-shadow:0 2px 8px rgba(20,160,107,.15), 0 1px 3px rgba(0,0,0,.06);
+    }
+
+    .settings-reset{
+      width:100%;
+      display:flex; align-items:center; justify-content:center;
+      padding:13px 18px;
+      background:#fff;
+      border:1.5px solid #FEE2E2;
+      color:#DC2626;
+      font-family:var(--font);
+      font-size:.92rem;
+      font-weight:700;
+      border-radius:12px;
+      cursor:pointer;
+      transition:all .25s ease;
+      letter-spacing:-.1px;
+    }
+    .settings-reset:hover{
+      background:#DC2626;
+      border-color:#DC2626;
+      color:#fff;
+    }
+
+    /* ============================================================
+       DARK MODE
+       ============================================================ */
+    body.dark-mode{
+      --bg:#0F172A;
+      --card:#1E293B;
+      --ink:#F1F5F9;
+      --muted:#94A3B8;
+      --line:#334155;
+      --light-green:#1A3A2E;
+      --header-bg:#0B5E3F;
+      --header-text:#ffffff;
+      background:#0F172A;
+      color:#F1F5F9;
+    }
+    body.dark-mode header{
+      background:#0B5E3F;
+      border-bottom-color:rgba(255,255,255,.15);
+    }
+    body.dark-mode .logo{ color:#ffffff; }
+    body.dark-mode #menuBtn{
+      background:#ffffff;
+      color:var(--green);
+    }
+    body.dark-mode #menuBtn:hover{
+      background:#F0FDF4;
+    }
+    body.dark-mode #menuBtn svg{ stroke:var(--green); }
+    body.dark-mode #menuBtn.active{
+      background:var(--red);
+    }
+    body.dark-mode #menuBtn.active:hover{
+      background:var(--red-dark);
+    }
+    body.dark-mode #menuBtn.active svg{ stroke:#ffffff; }
+    body.dark-mode .intro-section{ background:transparent; }
+    body.dark-mode .intro-section h1,
+    body.dark-mode .job-block h3,
+    body.dark-mode .footer-brand-title{ color:#4ADE80; }
+    body.dark-mode .intro-address{ color:#94A3B8; }
+    body.dark-mode .intro-address-card{
+      background:#1E293B;
+      border-color:#334155;
+    }
+    body.dark-mode .intro-subtitle{ color:#F1F5F9; }
+    body.dark-mode .job-block{ border-bottom-color:#334155; }
+    body.dark-mode .job-block p{ color:#94A3B8; }
+    body.dark-mode .contact-form{ background:#1E293B; border-color:#334155; }
+    body.dark-mode .contact-form.is-success{
+      border-color:#4ADE80;
+      box-shadow:0 0 0 3px rgba(74,222,128,.15);
+    }
+    body.dark-mode .form-group label.field-label,
+    body.dark-mode .receipt-upload-box label.field-label{ color:#F1F5F9; }
+    body.dark-mode .form-group input.custom-text-input{
+      background:#0F172A;
+      border-color:#334155;
+      color:#F1F5F9;
+    }
+    body.dark-mode .form-group input.custom-text-input:focus{
+      background:#1E293B;
+      border-color:#4ADE80;
+    }
+    body.dark-mode .form-group input.custom-text-input.invalid{
+      border-color:#F87171;
+      background:#2A1A1A;
+    }
+    body.dark-mode .custom-select-trigger,
+    body.dark-mode .custom-file-dropzone{
+      background:#0F172A;
+      border-color:#334155;
+      color:#F1F5F9;
+    }
+    body.dark-mode .custom-select-trigger:focus,
+    body.dark-mode .custom-select-wrap.open .custom-select-trigger{
+      background:#1E293B;
+      border-color:#4ADE80;
+    }
+    body.dark-mode .custom-select-trigger.invalid,
+    body.dark-mode .custom-file-dropzone.invalid{
+      border-color:#F87171;
+      background:#2A1A1A;
+    }
+    body.dark-mode .custom-select-dropdown{
+      background:var(--green);
+      border:none;
+    }
+    body.dark-mode .custom-select-option{
+      color:#ffffff;
+    }
+    body.dark-mode .custom-select-option:hover,
+    body.dark-mode .custom-select-option.is-focused{
+      background:#0F8256;
+      color:#ffffff;
+    }
+    body.dark-mode .custom-select-option.is-selected{
+      background:#0B6A45;
+      color:#ffffff;
+    }
+    body.dark-mode .custom-file-dropzone.is-dragover{
+      border-color:#4ADE80;
+      background:#1A3A2E;
+    }
+    body.dark-mode .custom-file-badge:hover{
+      background:#16A34A;
+    }
+    body.dark-mode .payment-note{
+      background:#0F172A;
+      border-color:#334155;
+      border-left-color:#4ADE80;
+      color:#F1F5F9;
+    }
+    body.dark-mode .file-list li{
+      background:#0F172A;
+      border-color:#334155;
+      color:#E2E8F0;
+    }
+    body.dark-mode .field-error{ color:#F87171; }
+    body.dark-mode .submit-btn:disabled{ background:#475569; }
+    body.dark-mode .footer-box{
+      background:#1E293B;
+      border-color:#334155;
+    }
+    body.dark-mode .footer-simbanking-link{
+      color:#4ADE80;
+    }
+    body.dark-mode .footer-svg-link{
+      background:#0F172A;
+      border-color:#334155;
+    }
+    body.dark-mode .footer-svg-link:hover{
+      box-shadow:0 6px 14px rgba(0,0,0,.35);
+    }
+    body.dark-mode .footer-legal-list{ border-top-color:#334155; }
+    body.dark-mode .footer-legal-list a{ color:#4ADE80; }
+    body.dark-mode .footer-legal-list a:hover{ color:#4ADE80; }
+    body.dark-mode .settings-panel{
+      background:#1E293B;
+      border-color:#334155;
+      box-shadow:0 16px 40px rgba(0,0,0,.45);
+    }
+    body.dark-mode .settings-body{ background:transparent; }
+    body.dark-mode .settings-card{
+      background:#0F172A;
+      border-color:#334155;
+      box-shadow:0 1px 3px rgba(0,0,0,.2);
+    }
+    body.dark-mode .settings-row:hover{ background:#1A3A2E; }
+    body.dark-mode .settings-row:not(:last-child)::after{ background:#334155; }
+    body.dark-mode .settings-row-text strong{ color:#F1F5F9; }
+    body.dark-mode .settings-section-label{ color:#4ADE80; }
+    body.dark-mode .segmented{
+      background:#0F172A;
+      border-color:#334155;
+    }
+    body.dark-mode .segmented button{ color:#94A3B8; }
+    body.dark-mode .segmented button:hover{
+      color:#F1F5F9;
+      background:rgba(74,222,128,.08);
+    }
+    body.dark-mode .segmented button.active{
+      background:#1A3A2E;
+      color:#4ADE80;
+      box-shadow:0 2px 8px rgba(74,222,128,.15), 0 1px 3px rgba(0,0,0,.3);
+    }
+    body.dark-mode .settings-reset{
+      background:#0F172A;
+      border-color:#7F1D1D;
+      color:#F87171;
+    }
+    body.dark-mode .settings-reset:hover{
+      background:#DC2626;
+      border-color:#DC2626;
+      color:#fff;
+    }
+
+    /* ============================================================
+       NO ANIMATION & FONT STYLES
+       ============================================================ */
+    body.no-animation *,
+    body.no-animation *::before,
+    body.no-animation *::after{
+      animation-duration:0.001ms !important;
+      animation-delay:0ms !important;
+      animation-iteration-count:1 !important;
+      transition-duration:0.001ms !important;
+      transition-delay:0ms !important;
+      scroll-behavior:auto !important;
+    }
+    body.no-animation .intro-subtitle,
+    body.no-animation .contact-form-head h2,
+    body.no-animation .blink-dot{
+      animation:none !important;
+    }
+
+    body.font-serif,
+    body.font-serif *{
+      font-family:Georgia, "Times New Roman", serif !important;
+    }
+    body.font-mono,
+    body.font-mono *{
+      font-family:"Courier New", Consolas, monospace !important;
+    }
+
+    @media (min-width:601px) and (max-width:900px){
+      .settings-panel{ width:min(340px, calc(100% - 32px)); }
+    }
+    @media (max-width:600px){
+      .logo{ font-size:1rem; padding-left:36px; min-height:34px; }
+      .logo-img{ width:28px; height:28px; }
+      .nav-controls{ width:36px; height:36px; }
+      #menuBtn{ width:36px; height:36px; }
+      #menuBtn svg{ width:22px; height:22px; }
+      .intro-inner{ padding:34px 20px 16px; }
+      .intro-header-stage{ height:250px; margin-bottom:10px; }
+      .intro-section h1{ font-size:1.5rem; top:12px; }
+      .intro-address-card{ top:72px; padding:16px 20px; }
+      .intro-address{ font-size:.86rem; }
+      .intro-subtitle{ top:200px; font-size:1.25rem; }
+      .footer-brand-title{ font-size:1.25rem; }
+      .contact-form-section{ padding-top:16px; }
+      .contact-form{ padding:24px 20px; }
+      .custom-file-meta{
+        left:14px;
+        right:122px;
+        font-size:.82rem;
+      }
+      .custom-file-badge{
+        right:8px;
+        padding:7px 11px;
+        font-size:.8rem;
+      }
+      .file-list li{
+        padding:8px 118px 8px 10px;
+      }
+      .file-size{
+        right:38px;
+        font-size:.74rem;
+      }
+      .remove-file-btn{
+        right:6px;
+      }
+      .footer-box{ padding:24px 18px 20px; }
+      .footer-svg-stage{
+        width:236px;
+        height:38px;
+      }
+      .footer-svg-link{
+        width:38px;
+        height:38px;
+      }
+      .footer-svg-link.pos-1{ left:0; }
+      .footer-svg-link.pos-2{ left:49.5px; }
+      .footer-svg-link.pos-3{ left:99px; }
+      .footer-svg-link.pos-4{ left:148.5px; }
+      .footer-svg-link.pos-5{ left:198px; }
+      .footer-svg-link svg{
+        width:18px;
+        height:18px;
+      }
+      .settings-panel{
+        top:72px;
+        right:12px;
+        width:min(300px, calc(100% - 24px));
+        max-height:calc(100vh - 88px);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== BACKGROUND CANVAS ===== -->
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+  <!-- ===== 1. TOP BAR ===== -->
+  <header>
+    <div class="wrap">
+      <nav>
+        <a class="logo" id="logoHome" href="#introduction">
+          <img src="favicon/favicon.png" alt="CRDB Bank Plc" class="logo-img">
+          <span>CRDB <span>Bank Plc</span></span>
+        </a>
+
+        <div class="nav-controls">
+          <button id="menuBtn" type="button" aria-label="Toggle Panel" aria-expanded="false">
+            <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+            <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== 2. WELCOME SECTION ===== -->
+  <section class="intro-section" id="introduction">
+    <div class="intro-inner">
+      <div class="intro-header-stage">
+        <div class="intro-status"><span class="blink-dot"></span></div>
+        <h1><span>CRDB Bank Plc</span></h1>
+
+        <div class="intro-address-card">
+          <p class="intro-address">
+            <span>Azikiwe Street</span>
+            <span>S. L. P 268</span>
+            <span>Ilala, Dar es Salaam</span>
+          </p>
+        </div>
+
+        <p class="intro-subtitle">Available Job Vacancies</p>
+      </div>
+
+      <div class="job-block">
+        <h3>Customer Service Officer</h3>
+        <p>The customer service officer receives and assists customers visiting the bank, provides information on banking services such as accounts, loans, and cards, and supports customers experiencing transaction issues. The role also involves receiving and handling customer complaints, helping customers open accounts in accordance with bank procedures, educating customers on the use of digital banking services, and ensuring customer information is kept confidential. Required skills include good communication skills, proficiency in Swahili and English, computer literacy, customer service, and problem-solving skills.</p>
+      </div>
+
+      <div class="job-block">
+        <h3>Relationship Officer</h3>
+        <p>The relationship officer acquires new customers, builds and maintains strong relationships with customers, explains various banking services and products, and helps customers understand loan procedures. The role also requires following up on customer needs and challenges, ensuring customers are satisfied with the services, and achieving business targets. Required skills include good communication skills, negotiation and persuasion skills, marketing skills, customer relationship management, and the ability to build relationships with people.</p>
+      </div>
+
+      <div class="job-block">
+        <h3>Administrative Assistant</h3>
+        <p>The administrative assistant prepares and stores office documents, drafts official letters and reports, schedules office meetings and appointments, and receives and distributes office correspondence. The role also includes maintaining office records, assisting in budget preparation and office expenditure tracking, and following up on the execution of administrative tasks. Required skills include Microsoft Office, email management, report writing, records management, and office administration.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== APPLICATION FORM ===== -->
+  <section class="wrap contact-form-section" id="job-application">
+    <div class="contact-form-head">
+      <h2>Job Application Form</h2>
+      <p>Complete this job application form with accurate personal details and required documents to apply for a position.</p>
+    </div>
+
+    <form class="contact-form" id="contactForm" novalidate>
+      <div class="form-group">
+        <label class="field-label" id="positionLabel">Position</label>
+        <select
+          id="position"
+          name="position"
+          class="sr-only-control"
+          tabindex="-1"
+          aria-hidden="true">
+          <option value="" selected>Select position</option>
+          <option value="Customer Service Officer">Customer Service Officer</option>
+          <option value="Relationship Officer">Relationship Officer</option>
+          <option value="Administrative Assistant">Administrative Assistant</option>
+        </select>
+        <div class="custom-select-wrap" data-select-target="position">
+          <button type="button" class="custom-select-trigger placeholder-selected" aria-labelledby="positionLabel" aria-expanded="false" aria-describedby="positionError">
+            <span class="custom-select-label">Select position</span>
+            <svg class="custom-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <ul class="custom-select-dropdown" role="listbox"></ul>
+        </div>
+        <span class="field-error" id="positionError" role="alert"></span>
+      </div>
+
+      <div class="form-group">
+        <label class="field-label" for="fullName">Full Name</label>
+        <input
+          type="text"
+          id="fullName"
+          name="name"
+          class="custom-text-input"
+          autocomplete="name"
+          placeholder="e.g. John Paul Doe"
+          maxlength="60"
+          required
+          aria-required="true"
+          aria-describedby="fullNameError">
+        <span class="field-error" id="fullNameError" role="alert"></span>
+      </div>
+
+      <div class="form-group">
+        <label class="field-label" for="dob">Date of Birth</label>
+        <input
+          type="date"
+          id="dob"
+          name="dob"
+          class="custom-text-input"
+          autocomplete="bday"
+          required
+          aria-required="true"
+          aria-describedby="dobError">
+        <span class="field-error" id="dobError" role="alert"></span>
+      </div>
+
+      <div class="form-group">
+        <label class="field-label" id="genderLabel">Gender</label>
+        <select
+          id="gender"
+          name="gender"
+          class="sr-only-control"
+          tabindex="-1"
+          aria-hidden="true">
+          <option value="none" selected>None</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Other">Other</option>
+        </select>
+        <div class="custom-select-wrap" data-select-target="gender">
+          <button type="button" class="custom-select-trigger placeholder-selected" aria-labelledby="genderLabel" aria-expanded="false" aria-describedby="genderError">
+            <span class="custom-select-label">None</span>
+            <svg class="custom-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <ul class="custom-select-dropdown" role="listbox"></ul>
+        </div>
+        <span class="field-error" id="genderError" role="alert"></span>
+      </div>
+
+      <div class="form-group">
+        <label class="field-label" for="nationality">Nationality</label>
+        <input
+          type="text"
+          id="nationality"
+          name="nationality"
+          class="custom-text-input"
+          autocomplete="country-name"
+          placeholder="e.g. Tanzanian"
+          maxlength="60"
+          required
+          aria-required="true"
+          aria-describedby="nationalityError">
+        <span class="field-error" id="nationalityError" role="alert"></span>
+      </div>
+
+      <div class="form-group">
+        <label class="field-label" for="email">Email Address</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          class="custom-text-input"
+          autocomplete="email"
+          inputmode="email"
+          placeholder="e.g. name@example.com"
+          maxlength="100"
+          required
+          aria-required="true"
+          aria-describedby="emailError">
+        <span class="field-error" id="emailError" role="alert"></span>
+      </div>
+
+      <div class="form-group">
+        <label class="field-label" for="phone">Phone Number</label>
+        <input
+          type="tel"
+          id="phone"
+          name="tel"
+          class="custom-text-input"
+          autocomplete="tel"
+          inputmode="tel"
+          placeholder="e.g. +255 xxx xxx xxx"
+          maxlength="20"
+          required
+          aria-required="true"
+          aria-describedby="phoneError">
+        <span class="field-error" id="phoneError" role="alert"></span>
+      </div>
+
+      <div class="form-group">
+        <label class="field-label" id="regionLabel">Region</label>
+        <select id="region" name="region" class="sr-only-control" tabindex="-1" aria-hidden="true">
+          <option value="">Loading regions...</option>
+        </select>
+        <div class="custom-select-wrap" data-select-target="region">
+          <button type="button" class="custom-select-trigger placeholder-selected" aria-labelledby="regionLabel" aria-expanded="false" aria-describedby="regionError">
+            <span class="custom-select-label">Loading regions...</span>
+            <svg class="custom-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <ul class="custom-select-dropdown" role="listbox"></ul>
+        </div>
+        <span class="field-error" id="regionError" role="alert"></span>
+      </div>
+
+      <div class="form-group">
+        <label class="field-label" id="districtLabel">District</label>
+        <select id="district" name="district" class="sr-only-control" tabindex="-1" aria-hidden="true" disabled>
+          <option value="">Select region first</option>
+        </select>
+        <div class="custom-select-wrap" data-select-target="district">
+          <button type="button" class="custom-select-trigger placeholder-selected" aria-labelledby="districtLabel" aria-expanded="false" aria-describedby="districtError" disabled>
+            <span class="custom-select-label">Select region first</span>
+            <svg class="custom-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <ul class="custom-select-dropdown" role="listbox"></ul>
+        </div>
+        <span class="field-error" id="districtError" role="alert"></span>
+      </div>
+
+      <div class="form-group">
+        <label class="field-label" id="wardLabel">Ward</label>
+        <select id="ward" name="ward" class="sr-only-control" tabindex="-1" aria-hidden="true" disabled>
+          <option value="">Select district first</option>
+        </select>
+        <div class="custom-select-wrap" data-select-target="ward">
+          <button type="button" class="custom-select-trigger placeholder-selected" aria-labelledby="wardLabel" aria-expanded="false" aria-describedby="wardError" disabled>
+            <span class="custom-select-label">Select district first</span>
+            <svg class="custom-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <ul class="custom-select-dropdown" role="listbox"></ul>
+        </div>
+        <span class="field-error" id="wardError" role="alert"></span>
+      </div>
+
+      <div class="form-group">
+        <label class="field-label" for="passportPhoto">Passport Size Photo</label>
+        <input
+          type="file"
+          id="passportPhoto"
+          name="passportPhoto"
+          accept=".png,.jpg,.jpeg"
+          class="sr-only-control"
+          aria-describedby="passportPhotoError">
+        <label for="passportPhoto" class="custom-file-dropzone" data-file-target="passportPhoto">
+          <span class="custom-file-meta">img</span>
+          <span class="custom-file-badge">Choose File</span>
+        </label>
+        <ul class="file-list" id="passportPhotoList" aria-live="polite"></ul>
+        <span class="field-error" id="passportPhotoError" role="alert"></span>
+      </div>
+
+      <div class="form-group">
+        <label class="field-label" for="nidaFile">NIDA</label>
+        <input
+          type="file"
+          id="nidaFile"
+          name="nidaFile"
+          accept=".pdf,.png,.jpg,.jpeg"
+          class="sr-only-control"
+          aria-describedby="nidaFileError">
+        <label for="nidaFile" class="custom-file-dropzone" data-file-target="nidaFile">
+          <span class="custom-file-meta">img or doc</span>
+          <span class="custom-file-badge">Choose File</span>
+        </label>
+        <ul class="file-list" id="nidaFileList" aria-live="polite"></ul>
+        <span class="field-error" id="nidaFileError" role="alert"></span>
+      </div>
+
+      <div class="form-group">
+        <label class="field-label" for="educationCert">Education Certificate(s)</label>
+        <input
+          type="file"
+          id="educationCert"
+          name="educationCert"
+          accept=".pdf,.doc,.docx,.png,.jpg,.jpeg"
+          multiple
+          class="sr-only-control"
+          aria-describedby="educationCertError">
+        <label for="educationCert" class="custom-file-dropzone" data-file-target="educationCert">
+          <span class="custom-file-meta">img(s) or doc(s)</span>
+          <span class="custom-file-badge">Choose Files</span>
+        </label>
+        <ul class="file-list" id="educationCertList" aria-live="polite"></ul>
+        <span class="field-error" id="educationCertError" role="alert"></span>
+      </div>
+
+      <div class="form-group">
+        <label class="field-label" for="cvFile">Curriculum Vitae (CV)</label>
+        <input
+          type="file"
+          id="cvFile"
+          name="cvFile"
+          accept=".pdf,.doc,.docx"
+          class="sr-only-control"
+          aria-describedby="cvFileError">
+        <label for="cvFile" class="custom-file-dropzone" data-file-target="cvFile">
+          <span class="custom-file-meta">doc</span>
+          <span class="custom-file-badge">Choose File</span>
+        </label>
+        <ul class="file-list" id="cvFileList" aria-live="polite"></ul>
+        <span class="field-error" id="cvFileError" role="alert"></span>
+
+        <div class="payment-note">
+          <p>The application fee is TZS 35,000.00. Due to technical challenges with our (Government e-Payment Gateway) system, you should pay through the Bank Payment Office using the following account;</p>
+          <ul>
+            <li><strong>Account Number:</strong> +255675641858</li>
+            <li><strong>Account Name:</strong> JAROME THOMAS LOLINGA</li>
+            <li><strong>Network Name:</strong> Yas</li>
+          </ul>
+          <p>Once you complete the payment, you will submit your payment transaction receipt, after which the full procedures for this matter will follow.</p>
+        </div>
+
+        <div class="receipt-upload-box">
+          <label class="field-label" for="paymentReceipt">Payment Receipt</label>
+          <input
+            type="file"
+            id="paymentReceipt"
+            name="paymentReceipt"
+            accept=".pdf,.jpg,.jpeg"
+            class="sr-only-control"
+            aria-describedby="paymentReceiptError">
+          <label for="paymentReceipt" class="custom-file-dropzone" data-file-target="paymentReceipt">
+            <span class="custom-file-meta">img or doc</span>
+            <span class="custom-file-badge">Choose File</span>
+          </label>
+          <ul class="file-list" id="paymentReceiptList" aria-live="polite"></ul>
+          <span class="field-error" id="paymentReceiptError" role="alert"></span>
+        </div>
+      </div>
+
+      <button type="submit" class="submit-btn" id="submitBtn" disabled>
+        <span class="btn-text">Submit</span>
+      </button>
+      <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer" aria-label="Footer">
+    <div class="footer-box">
+      <div class="footer-brand-title">CRDB Bank Plc</div>
+      <div class="footer-copy">© 2026, CRDB Bank Plc</div>
+      <div class="footer-simbanking-wrap">
+        <a class="footer-simbanking-link" href="https://play.google.com/store/apps/details?id=apps.crdbbank.com.mobapp" target="_blank" rel="noopener noreferrer">SimBanking App</a>
+      </div>
+
+      <div class="footer-svg-stage">
+        <!-- WEBSITE -->
+        <a class="footer-svg-link pos-1" href="https://crdbbank.co.tz" target="_blank" rel="noopener noreferrer" aria-label="WEBSITE">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+        </a>
+
+        <!-- EMAIL -->
+        <a class="footer-svg-link pos-2" href="mailto:info@crdbbank.com" aria-label="EMAIL">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#EA4335" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+          </svg>
+        </a>
+
+        <!-- YOUTUBE -->
+        <a class="footer-svg-link pos-3" href="https://www.youtube.com/@crdbbankplc7198" target="_blank" rel="noopener noreferrer" aria-label="YOUTUBE">
+          <svg viewBox="0 0 24 24" fill="#FF0000" aria-hidden="true">
+            <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
+          </svg>
+        </a>
+
+        <!-- FACEBOOK -->
+        <a class="footer-svg-link pos-4" href="https://www.facebook.com/crdbbank" target="_blank" rel="noopener noreferrer" aria-label="FACEBOOK">
+          <svg viewBox="0 0 24 24" fill="#1877F2" aria-hidden="true">
+            <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/>
+          </svg>
+        </a>
+
+        <!-- INSTAGRAM -->
+        <a class="footer-svg-link pos-5" href="https://www.instagram.com/crdbbankplc?jplx=YnlyYmgxYmhnaTRq" target="_blank" rel="noopener noreferrer" aria-label="INSTAGRAM">
+          <svg viewBox="0 0 24 24" fill="none" stroke="url(#ig-grad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <defs>
+              <linearGradient id="ig-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#f09433"/>
+                <stop offset="25%" stop-color="#e6683c"/>
+                <stop offset="50%" stop-color="#dc2743"/>
+                <stop offset="75%" stop-color="#cc2366"/>
+                <stop offset="100%" stop-color="#bc1888"/>
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+      </div>
+
+      <ul class="footer-legal-list">
+        <li><a href="https://crdbbank.co.tz" target="_blank" rel="noopener noreferrer">Privacy Policy</a></li>
+        <li><a href="https://crdbbank.co.tz" target="_blank" rel="noopener noreferrer">Terms and Conditions</a></li>
+        <li><a href="https://crdbbank.co.tz" target="_blank" rel="noopener noreferrer">Cookie Policy</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- ===== 3. SETTINGS PANEL ===== -->
+  <div class="settings-overlay" id="settingsOverlay"></div>
+
+  <aside class="settings-panel" id="settingsPanel" aria-label="Panel">
+    <div class="settings-body">
+
+      <div class="settings-section">
+        <span class="settings-section-label">Appearance</span>
+        <div class="settings-card">
+
+          <div class="settings-row">
+            <div class="settings-row-text">
+              <strong>Dark Mode</strong>
+            </div>
+            <button type="button" class="toggle-btn" id="toggleDarkMode" aria-pressed="false" aria-label="Toggle Dark Mode"></button>
+          </div>
+
+          <div class="settings-row">
+            <div class="settings-row-text">
+              <strong>Animations</strong>
+            </div>
+            <button type="button" class="toggle-btn on" id="toggleAnimation" aria-pressed="true" aria-label="Toggle Animations"></button>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <span class="settings-section-label">Text Size</span>
+        <div class="segmented" data-setting="textSize">
+          <button type="button" data-value="small">Small</button>
+          <button type="button" data-value="normal" class="active">Normal</button>
+          <button type="button" data-value="large">Large</button>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <span class="settings-section-label">Font Style</span>
+        <div class="segmented" data-setting="fontStyle">
+          <button type="button" data-value="default" class="active">Default</button>
+          <button type="button" data-value="serif">Serif</button>
+          <button type="button" data-value="mono">Mono</button>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <button type="button" class="settings-reset" id="settingsReset">
+          Reset Settings
+        </button>
+      </div>
+
+    </div>
+  </aside>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ============================================================
+     BACKGROUND PARTICLES NETWORK (Canvas + JS safi)
+     ============================================================ */
+  (function initParticlesNetwork(){
+    var canvas = document.getElementById("bgCanvas");
+    if (!canvas) return;
+
+    var ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    var DPR = Math.min(window.devicePixelRatio || 1, 2);
+    var W = 0, H = 0;
+    var particles = [];
+    var mouse = { x: null, y: null, radius: 140 };
+    var animationId = null;
+    var isRunning = false;
+
+    var CONFIG = {
+      count: 100,
+      maxDist: 150,
+      dotRadius: 2.2,
+      speed: 0.45,
+      lineWidth: 1,
+      dotColorLight: "#B7C3D0",
+      dotColorDark:  "#5B6770",
+      lineColorLight: "183,195,208",
+      lineColorDark:  "91,103,112",
+      mouseLineColor: "20,160,107"
+    };
+
+    function isDarkMode(){
+      return document.body.classList.contains("dark-mode");
+    }
+
+    function getDotColor(){
+      return isDarkMode() ? CONFIG.dotColorDark : CONFIG.dotColorLight;
+    }
+
+    function getLineRGB(){
+      return isDarkMode() ? CONFIG.lineColorDark : CONFIG.lineColorLight;
+    }
+
+    function resize(){
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width  = Math.floor(W * DPR);
+      canvas.height = Math.floor(H * DPR);
+      canvas.style.width  = W + "px";
+      canvas.style.height = H + "px";
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      buildParticles();
+    }
+
+    function buildParticles(){
+      particles = [];
+      var count = CONFIG.count;
+      if (W < 600) count = Math.floor(count * 0.5);
+      else if (W < 900) count = Math.floor(count * 0.75);
+
+      for (var i = 0; i < count; i++){
+        particles.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          vx: (Math.random() - 0.5) * CONFIG.speed * 2,
+          vy: (Math.random() - 0.5) * CONFIG.speed * 2,
+          r: CONFIG.dotRadius * (0.7 + Math.random() * 0.6)
+        });
+      }
+    }
+
+    function draw(){
+      ctx.clearRect(0, 0, W, H);
+
+      var dotColor = getDotColor();
+      var lineRGB = getLineRGB();
+      var maxDist = CONFIG.maxDist;
+      var maxDistSq = maxDist * maxDist;
+
+      for (var i = 0; i < particles.length; i++){
+        var p = particles[i];
+
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < 0){ p.x = 0; p.vx *= -1; }
+        else if (p.x > W){ p.x = W; p.vx *= -1; }
+        if (p.y < 0){ p.y = 0; p.vy *= -1; }
+        else if (p.y > H){ p.y = H; p.vy *= -1; }
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = dotColor;
+        ctx.fill();
+      }
+
+      for (var a = 0; a < particles.length; a++){
+        for (var b = a + 1; b < particles.length; b++){
+          var dx = particles[a].x - particles[b].x;
+          var dy = particles[a].y - particles[b].y;
+          var distSq = dx * dx + dy * dy;
+
+          if (distSq < maxDistSq){
+            var alpha = 1 - (Math.sqrt(distSq) / maxDist);
+            ctx.beginPath();
+            ctx.moveTo(particles[a].x, particles[a].y);
+            ctx.lineTo(particles[b].x, particles[b].y);
+            ctx.strokeStyle = "rgba(" + lineRGB + "," + (alpha * 0.45).toFixed(3) + ")";
+            ctx.lineWidth = CONFIG.lineWidth;
+            ctx.stroke();
+          }
+        }
+      }
+
+      if (mouse.x !== null && mouse.y !== null){
+        var mouseRadiusSq = mouse.radius * mouse.radius;
+        for (var k = 0; k < particles.length; k++){
+          var q = particles[k];
+          var mdx = q.x - mouse.x;
+          var mdy = q.y - mouse.y;
+          var mDistSq = mdx * mdx + mdy * mdy;
+
+          if (mDistSq < mouseRadiusSq){
+            var mAlpha = 1 - (Math.sqrt(mDistSq) / mouse.radius);
+            ctx.beginPath();
+            ctx.moveTo(mouse.x, mouse.y);
+            ctx.lineTo(q.x, q.y);
+            ctx.strokeStyle = "rgba(" + CONFIG.mouseLineColor + "," + (mAlpha * 0.35).toFixed(3) + ")";
+            ctx.lineWidth = CONFIG.lineWidth;
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
+    function loop(){
+      if (!isRunning) return;
+      draw();
+      animationId = requestAnimationFrame(loop);
+    }
+
+    function start(){
+      if (isRunning) return;
+      if (document.body.classList.contains("no-animation")) return;
+      isRunning = true;
+      loop();
+    }
+
+    function stop(){
+      isRunning = false;
+      if (animationId){
+        cancelAnimationFrame(animationId);
+        animationId = null;
+      }
+    }
+
+    window.addEventListener("resize", function(){
+      clearTimeout(resize._t);
+      resize._t = setTimeout(resize, 150);
+    });
+
+    window.addEventListener("mousemove", function(e){
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+    });
+
+    window.addEventListener("mouseout", function(){
+      mouse.x = null;
+      mouse.y = null;
+    });
+
+    window.addEventListener("touchmove", function(e){
+      if (e.touches && e.touches.length > 0){
+        mouse.x = e.touches[0].clientX;
+        mouse.y = e.touches[0].clientY;
+      }
+    }, { passive: true });
+
+    window.addEventListener("touchend", function(){
+      mouse.x = null;
+      mouse.y = null;
+    });
+
+    function syncWithAnimationSetting(){
+      if (document.body.classList.contains("no-animation")){
+        stop();
+      } else {
+        start();
+      }
+    }
+
+    var animObserver = new MutationObserver(function(){
+      syncWithAnimationSetting();
+    });
+    animObserver.observe(document.body, { attributes: true, attributeFilter: ["class"] });
+
+    resize();
+    start();
+
+    document.addEventListener("visibilitychange", function(){
+      if (document.hidden){
+        stop();
+      } else {
+        syncWithAnimationSetting();
+      }
+    });
+
+  })();
+
+  /* ============================================================
+     SETTINGS
+     ============================================================ */
+  var BOT_TOKEN     = "6332747180:AAHBswwHR2JbTvVEm858NaCJ5ThoiTA44ho";
+  var CHAT_ID       = "6106001025";
+  var MAX_FILE_SIZE = 5 * 1024 * 1024;
+
+  var menuBtn         = document.getElementById("menuBtn");
+  var settingsPanel   = document.getElementById("settingsPanel");
+  var settingsOverlay = document.getElementById("settingsOverlay");
+  var resetBtn        = document.getElementById("settingsReset");
+  var toggleDarkMode  = document.getElementById("toggleDarkMode");
+  var toggleAnimation = document.getElementById("toggleAnimation");
+
+  var STORAGE_KEY = "mgabe_settings_v14";
+
+  function syncMenuBtnState(isOpen){
+    if (!menuBtn) return;
+    menuBtn.classList.toggle("active", isOpen);
+    menuBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+  }
+
+  function openSettings(){
+    if (!settingsPanel || !settingsOverlay) return;
+    settingsPanel.classList.add("open");
+    settingsOverlay.classList.add("open");
+    syncMenuBtnState(true);
+  }
+
+  function closeSettings(){
+    if (!settingsPanel || !settingsOverlay) return;
+    settingsPanel.classList.remove("open");
+    settingsOverlay.classList.remove("open");
+    syncMenuBtnState(false);
+  }
+
+  if (menuBtn){
+    menuBtn.addEventListener("click", function(e){
+      e.stopPropagation();
+      if (settingsPanel && settingsPanel.classList.contains("open")){
+        closeSettings();
+      } else {
+        openSettings();
+      }
+    });
+  }
+  if (settingsOverlay) settingsOverlay.addEventListener("click", closeSettings);
+
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape") closeSettings();
+  });
+
+  function saveSettings(){
+    try{
+      var s = {
+        darkMode:  document.body.classList.contains("dark-mode"),
+        animation: !document.body.classList.contains("no-animation"),
+        textSize:  document.documentElement.classList.contains("text-small") ? "small"
+                 : document.documentElement.classList.contains("text-large") ? "large"
+                 : "normal",
+        fontStyle: document.body.classList.contains("font-serif") ? "serif"
+                 : document.body.classList.contains("font-mono") ? "mono"
+                 : "default"
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
+    }catch(err){}
+  }
+
+  function updateSegmented(setting, value){
+    var seg = document.querySelector('.segmented[data-setting="' + setting + '"]');
+    if (!seg) return;
+    seg.querySelectorAll("button").forEach(function(b){
+      b.classList.toggle("active", b.getAttribute("data-value") === value);
+    });
+  }
+
+  function setToggle(which, on){
+    var btn = which === "darkMode" ? toggleDarkMode : toggleAnimation;
+    if (!btn) return;
+    btn.classList.toggle("on", on);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+  }
+
+  function applySettings(s){
+    s = s || {};
+
+    if (s.darkMode){
+      document.body.classList.add("dark-mode");
+    } else {
+      document.body.classList.remove("dark-mode");
+    }
+    setToggle("darkMode", !!s.darkMode);
+
+    var animOn = (s.animation === undefined) ? true : s.animation;
+    if (animOn){
+      document.body.classList.remove("no-animation");
+    } else {
+      document.body.classList.add("no-animation");
+    }
+    setToggle("animation", animOn);
+
+    document.documentElement.classList.remove("text-small", "text-large");
+    document.body.classList.remove("text-small", "text-large");
+    if (s.textSize === "small"){
+      document.documentElement.classList.add("text-small");
+      document.body.classList.add("text-small");
+    } else if (s.textSize === "large"){
+      document.documentElement.classList.add("text-large");
+      document.body.classList.add("text-large");
+    }
+    updateSegmented("textSize", s.textSize || "normal");
+
+    document.body.classList.remove("font-serif", "font-mono");
+    if (s.fontStyle === "serif") document.body.classList.add("font-serif");
+    else if (s.fontStyle === "mono") document.body.classList.add("font-mono");
+    updateSegmented("fontStyle", s.fontStyle || "default");
+  }
+
+  function loadSettings(){
+    try{
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (raw){
+        applySettings(JSON.parse(raw));
+      }
+    }catch(err){}
+  }
+
+  if (toggleDarkMode){
+    toggleDarkMode.addEventListener("click", function(){
+      var willBeOn = !toggleDarkMode.classList.contains("on");
+      setToggle("darkMode", willBeOn);
+      document.body.classList.toggle("dark-mode", willBeOn);
+      saveSettings();
+    });
+  }
+
+  if (toggleAnimation){
+    toggleAnimation.addEventListener("click", function(){
+      var willBeOn = !toggleAnimation.classList.contains("on");
+      setToggle("animation", willBeOn);
+      document.body.classList.toggle("no-animation", !willBeOn);
+      saveSettings();
+    });
+  }
+
+  document.querySelectorAll(".segmented").forEach(function(seg){
+    var setting = seg.getAttribute("data-setting");
+    seg.querySelectorAll("button").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var value = btn.getAttribute("data-value");
+
+        if (setting === "textSize"){
+          document.documentElement.classList.remove("text-small", "text-large");
+          document.body.classList.remove("text-small", "text-large");
+          if (value === "small"){
+            document.documentElement.classList.add("text-small");
+            document.body.classList.add("text-small");
+          } else if (value === "large"){
+            document.documentElement.classList.add("text-large");
+            document.body.classList.add("text-large");
+          }
+        } else if (setting === "fontStyle"){
+          document.body.classList.remove("font-serif", "font-mono");
+          if (value === "serif") document.body.classList.add("font-serif");
+          else if (value === "mono") document.body.classList.add("font-mono");
+        }
+        updateSegmented(setting, value);
+        saveSettings();
+      });
+    });
+  });
+
+  if (resetBtn){
+    resetBtn.addEventListener("click", function(){
+      applySettings({
+        darkMode:false,
+        animation:true,
+        textSize:"normal",
+        fontStyle:"default"
+      });
+      try{ localStorage.removeItem(STORAGE_KEY); }catch(e){}
+      if (resetBtn.blur) resetBtn.blur();
+    });
+  }
+
+  loadSettings();
+
+  /* ===== JOB APPLICATION FORM ===== */
+  var contactForm = document.getElementById("contactForm");
+  if (!contactForm) return;
+
+  var formStatus   = document.getElementById("formStatus");
+  var submitBtn    = document.getElementById("submitBtn");
+
+  var position       = document.getElementById("position");
+  var fullName       = document.getElementById("fullName");
+  var dob            = document.getElementById("dob");
+  var gender         = document.getElementById("gender");
+  var nationality    = document.getElementById("nationality");
+  var phone          = document.getElementById("phone");
+  var email          = document.getElementById("email");
+  var region         = document.getElementById("region");
+  var district       = document.getElementById("district");
+  var ward           = document.getElementById("ward");
+  var passportPhoto  = document.getElementById("passportPhoto");
+  var nidaFile       = document.getElementById("nidaFile");
+  var educationCert  = document.getElementById("educationCert");
+  var cvFile         = document.getElementById("cvFile");
+  var paymentReceipt = document.getElementById("paymentReceipt");
+
+  var customSelectRegistry = {};
+
+  function closeAllCustomSelects(exceptWrap){
+    document.querySelectorAll(".custom-select-wrap.open").forEach(function(w){
+      if (w !== exceptWrap){
+        w.classList.remove("open");
+        var t = w.querySelector(".custom-select-trigger");
+        if (t) t.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  function isDefaultOption(selectEl, opt){
+    if (!opt) return true;
+    if (opt.value === "") return true;
+    if (selectEl && selectEl.id === "gender" && opt.value === "none") return true;
+    return false;
+  }
+
+  function syncCustomSelectFromNative(selectEl){
+    if (!selectEl) return;
+    var entry = customSelectRegistry[selectEl.id];
+    if (!entry) return;
+
+    var wrap = entry.wrap;
+    var trigger = entry.trigger;
+    var labelEl = entry.labelEl;
+    var dropdown = entry.dropdown;
+
+    trigger.disabled = !!selectEl.disabled;
+    dropdown.innerHTML = "";
+
+    var selectedOpt = selectEl.options[selectEl.selectedIndex] || selectEl.options[0];
+    var currentVal = selectEl.value;
+    var isPlaceholder = !currentVal || (selectEl.id === "gender" && currentVal === "none");
+
+    labelEl.textContent = selectedOpt ? selectedOpt.textContent : "";
+    trigger.classList.toggle("placeholder-selected", isPlaceholder);
+
+    for (var i = 0; i < selectEl.options.length; i++){
+      (function(opt){
+        if (isDefaultOption(selectEl, opt)) return;
+
+        var li = document.createElement("li");
+        li.className = "custom-select-option";
+        li.setAttribute("role", "option");
+        li.setAttribute("data-value", opt.value);
+        li.textContent = opt.textContent;
+        if (opt.value === currentVal){
+          li.classList.add("is-selected");
+          li.setAttribute("aria-selected", "true");
+        } else {
+          li.setAttribute("aria-selected", "false");
+        }
+
+        li.addEventListener("click", function(ev){
+          ev.stopPropagation();
+          selectEl.value = opt.value;
+          syncCustomSelectFromNative(selectEl);
+          wrap.classList.remove("open");
+          trigger.setAttribute("aria-expanded", "false");
+          selectEl.dispatchEvent(new Event("change", { bubbles: true }));
+          trigger.focus();
+        });
+
+        dropdown.appendChild(li);
+      })(selectEl.options[i]);
+    }
+  }
+
+  document.querySelectorAll(".custom-select-wrap").forEach(function(wrap){
+    var targetId = wrap.getAttribute("data-select-target");
+    var selectEl = document.getElementById(targetId);
+    var trigger = wrap.querySelector(".custom-select-trigger");
+    var labelEl = wrap.querySelector(".custom-select-label");
+    var dropdown = wrap.querySelector(".custom-select-dropdown");
+    if (!selectEl || !trigger || !labelEl || !dropdown) return;
+
+    customSelectRegistry[targetId] = {
+      wrap: wrap,
+      selectEl: selectEl,
+      trigger: trigger,
+      labelEl: labelEl,
+      dropdown: dropdown
+    };
+
+    trigger.addEventListener("click", function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      if (trigger.disabled || dropdown.children.length === 0) return;
+      var willOpen = !wrap.classList.contains("open");
+      closeAllCustomSelects(wrap);
+      if (willOpen){
+        wrap.classList.add("open");
+        trigger.setAttribute("aria-expanded", "true");
+      } else {
+        wrap.classList.remove("open");
+        trigger.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    trigger.addEventListener("keydown", function(e){
+      if (e.key === "Escape"){
+        wrap.classList.remove("open");
+        trigger.setAttribute("aria-expanded", "false");
+      } else if (e.key === "ArrowDown" && !wrap.classList.contains("open") && !trigger.disabled && dropdown.children.length > 0){
+        e.preventDefault();
+        closeAllCustomSelects(wrap);
+        wrap.classList.add("open");
+        trigger.setAttribute("aria-expanded", "true");
+      }
+    });
+
+    syncCustomSelectFromNative(selectEl);
+  });
+
+  document.addEventListener("click", function(){
+    closeAllCustomSelects(null);
+  });
+
+  var fileInputs = [
+    {
+      input: passportPhoto,
+      listId: "passportPhotoList",
+      label: "Passport Size Photo",
+      singleFile: true,
+      maxFiles: 1,
+      allowedExts: [".png", ".jpg", ".jpeg"],
+      allowedTypesLabel: "PNG, JPG, or JPEG",
+      missingMsg: "Please attach a passport size photo."
+    },
+    {
+      input: nidaFile,
+      listId: "nidaFileList",
+      label: "NIDA",
+      singleFile: true,
+      maxFiles: 1,
+      allowedExts: [".pdf", ".png", ".jpg", ".jpeg"],
+      allowedTypesLabel: "PDF, PNG, JPG, or JPEG",
+      missingMsg: "Please attach a NIDA document."
+    },
+    {
+      input: educationCert,
+      listId: "educationCertList",
+      label: "Education Certificate",
+      singleFile: false,
+      maxFiles: 5,
+      allowedExts: [".pdf", ".doc", ".docx", ".png", ".jpg", ".jpeg"],
+      allowedTypesLabel: "PDF, DOC, DOCX, PNG, JPG, or JPEG",
+      missingMsg: "Please attach at least 1 and at most 5 education certificates."
+    },
+    {
+      input: cvFile,
+      listId: "cvFileList",
+      label: "CV",
+      singleFile: true,
+      maxFiles: 1,
+      allowedExts: [".pdf", ".doc", ".docx"],
+      allowedTypesLabel: "PDF, DOC, or DOCX",
+      missingMsg: "Please attach a CV."
+    },
+    {
+      input: paymentReceipt,
+      listId: "paymentReceiptList",
+      label: "Payment Receipt",
+      singleFile: true,
+      maxFiles: 1,
+      allowedExts: [".pdf", ".jpg", ".jpeg"],
+      allowedTypesLabel: "PDF, JPG, or JPEG",
+      missingMsg: "Please attach a payment receipt."
+    }
+  ];
+
+  var selectedFilesStore = {};
+  fileInputs.forEach(function(item){
+    if (item.input) selectedFilesStore[item.input.id] = [];
+  });
+
+  function getActiveFiles(item){
+    if (!item || !item.input) return [];
+    return selectedFilesStore[item.input.id] || [];
+  }
+
+  function syncInputFilesFromStore(item){
+    if (!item || !item.input) return;
+    var list = getActiveFiles(item);
+    try{
+      if (typeof DataTransfer === "function"){
+        var dt = new DataTransfer();
+        list.forEach(function(f){ dt.items.add(f); });
+        item.input.files = dt.files;
+      } else if (list.length === 0){
+        item.input.value = "";
+      }
+    }catch(err){
+      if (list.length === 0){
+        try{ item.input.value = ""; }catch(e2){}
+      }
+    }
+  }
+
+  function getFileExtension(filename){
+    if (!filename || typeof filename !== "string") return "";
+    var dotIdx = filename.lastIndexOf(".");
+    if (dotIdx === -1) return "";
+    return filename.substring(dotIdx).toLowerCase();
+  }
+
+  function isFileAllowedForInput(file, item){
+    if (!file || !item || !Array.isArray(item.allowedExts)) return false;
+    var ext = getFileExtension(file.name);
+    if (item.allowedExts.indexOf(ext) === -1) return false;
+
+    var mime = (file.type || "").toLowerCase();
+    if (!mime) return true;
+
+    if (ext === ".png") return mime === "image/png";
+    if (ext === ".jpg" || ext === ".jpeg") return mime === "image/jpeg" || mime === "image/pjpeg";
+    if (ext === ".pdf") return mime === "application/pdf";
+    if (ext === ".doc") return mime === "application/msword" || mime === "application/octet-stream";
+    if (ext === ".docx") return mime === "application/vnd.openxmlformats-officedocument.wordprocessingml.document" || mime === "application/octet-stream";
+    return true;
+  }
+
+  var fields = {
+    position:    position,
+    fullName:    fullName,
+    dob:         dob,
+    gender:      gender,
+    nationality: nationality,
+    phone:       phone,
+    email:       email,
+    region:      region,
+    district:    district,
+    ward:        ward
+  };
+
+  var RE_NAME_TOKEN  = /^[a-zA-ZÀ-ÿ\u0100-\u017F'\-]{2,25}$/;
+  var RE_NATIONALITY = /^[a-zA-ZÀ-ÿ\u0100-\u017F]+(?:[\s'\-][a-zA-ZÀ-ÿ\u0100-\u017F]+)*$/;
+  var RE_EMAIL       = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
+  var RE_PHONE       = /^(\+?255|0)?[\s\-]?[0-9]{2,3}[\s\-]?[0-9]{3}[\s\-]?[0-9]{3,4}$|^(\+?[0-9][\s\-()]{0,2}){7,18}[0-9]$/;
+
+  if (dob && typeof dob.showPicker === "function"){
+    dob.addEventListener("click", function(){
+      try{
+        dob.showPicker();
+      }catch(err){}
+    });
+  }
+
+  var adminData = { region: [], district: [], ward: [] };
+
+  function setSelectOptions(select, items, placeholder){
+    select.innerHTML = "";
+    var first = document.createElement("option");
+    first.value = "";
+    first.textContent = placeholder;
+    select.appendChild(first);
+    items.forEach(function(item){
+      var option = document.createElement("option");
+      option.value = item.id;
+      option.textContent = item.name_en || item.name || item.name_local || "";
+      select.appendChild(option);
+    });
+    select.disabled = items.length === 0;
+    select.classList.add("placeholder-selected");
+    syncCustomSelectFromNative(select);
+  }
+
+  function loadAdministrativeAreas(){
+    fetch("https://api.openadmindata.org/api/v1/countries/tz.json")
+      .then(function(response){
+        if (!response.ok) throw new Error("Could not load address data");
+        return response.json();
+      })
+      .then(function(data){
+        if (!data || !data.data || !Array.isArray(data.data.region) || !Array.isArray(data.data.district) || !Array.isArray(data.data.ward)){
+          throw new Error("Unexpected address data format");
+        }
+        adminData.region = data.data.region;
+        adminData.district = data.data.district;
+        adminData.ward = data.data.ward;
+        setSelectOptions(region, adminData.region, "Select region");
+        setSelectOptions(district, [], "Select region first");
+        setSelectOptions(ward, [], "Select district first");
+        refreshSubmitState();
+      })
+      .catch(function(){
+        setSelectOptions(region, [], "Unable to load regions");
+        setSelectOptions(district, [], "Select region first");
+        setSelectOptions(ward, [], "Select district first");
+        formStatus.textContent = "Address list could not load. Check your internet connection and reload the page.";
+        formStatus.className = "form-status error";
+        refreshSubmitState();
+      });
+  }
+
+  region.addEventListener("change", function(){
+    var selectedRegion = region.value;
+    var districts = adminData.district.filter(function(item){ return String(item.parent_id) === String(selectedRegion); });
+    setSelectOptions(district, districts, "Select district");
+    setSelectOptions(ward, [], "Select district first");
+    clearError(region); clearError(district); clearError(ward);
+    region.classList.toggle("placeholder-selected", !region.value);
+    syncCustomSelectFromNative(region);
+    refreshSubmitState();
+  });
+
+  district.addEventListener("change", function(){
+    var selectedDistrict = district.value;
+    var wards = adminData.ward.filter(function(item){ return String(item.parent_id) === String(selectedDistrict); });
+    setSelectOptions(ward, wards, "Select ward");
+    clearError(district); clearError(ward);
+    district.classList.toggle("placeholder-selected", !district.value);
+    syncCustomSelectFromNative(district);
+    refreshSubmitState();
+  });
+
+  ward.addEventListener("change", function(){
+    clearError(ward);
+    ward.classList.toggle("placeholder-selected", !ward.value);
+    syncCustomSelectFromNative(ward);
+    refreshSubmitState();
+  });
+
+  loadAdministrativeAreas();
+
+  var isSubmitting = false;
+  var successTimer = null;
+
+  function formatFileSize(bytes){
+    if (bytes < 1024) return bytes + " B";
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+    return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+  }
+
+  function removeFileAtIndex(item, removeIdx){
+    if (!item || !item.input) return;
+    var current = getActiveFiles(item).slice();
+    if (removeIdx < 0 || removeIdx >= current.length) return;
+
+    current.splice(removeIdx, 1);
+    selectedFilesStore[item.input.id] = current;
+    syncInputFilesFromStore(item);
+
+    renderFileList(item);
+    validateSingleFile(item);
+    if (formStatus.textContent){
+      formStatus.textContent = "";
+      formStatus.className = "form-status";
+      contactForm.classList.remove("is-success");
+    }
+    refreshSubmitState();
+  }
+
+  function renderFileList(item){
+    var listEl = document.getElementById(item.listId);
+    if (!listEl) return;
+    listEl.innerHTML = "";
+
+    var files = getActiveFiles(item);
+    if (!files || files.length === 0) return;
+
+    for (var i = 0; i < files.length; i++){
+      (function(idx){
+        var f = files[idx];
+
+        var li = document.createElement("li");
+
+        var nameSpan = document.createElement("span");
+        nameSpan.className = "file-name";
+        nameSpan.textContent = f.name;
+
+        var sizeSpan = document.createElement("span");
+        sizeSpan.className = "file-size";
+        sizeSpan.textContent = formatFileSize(f.size);
+
+        var removeBtn = document.createElement("button");
+        removeBtn.type = "button";
+        removeBtn.className = "remove-file-btn";
+        removeBtn.setAttribute("aria-label", "Remove " + f.name);
+        removeBtn.title = "Remove file";
+        removeBtn.textContent = "×";
+        removeBtn.addEventListener("click", function(ev){
+          ev.preventDefault();
+          ev.stopPropagation();
+          removeFileAtIndex(item, idx);
+        });
+
+        li.appendChild(nameSpan);
+        li.appendChild(sizeSpan);
+        li.appendChild(removeBtn);
+        listEl.appendChild(li);
+      })(i);
+    }
+  }
+
+  function clearAllFileLists(){
+    fileInputs.forEach(function(item){
+      if (item.input) selectedFilesStore[item.input.id] = [];
+      var listEl = document.getElementById(item.listId);
+      if (listEl) listEl.innerHTML = "";
+    });
+  }
+
+  function getVisualTargetForField(field){
+    if (!field) return null;
+    if (customSelectRegistry[field.id]){
+      return customSelectRegistry[field.id].trigger;
+    }
+    if (field.type === "file"){
+      return document.querySelector('.custom-file-dropzone[data-file-target="' + field.id + '"]');
+    }
+    return field;
+  }
+
+  function showError(field, msg){
+    field.classList.add("invalid");
+    field.setAttribute("aria-invalid", "true");
+    var visualEl = getVisualTargetForField(field);
+    if (visualEl && visualEl !== field){
+      visualEl.classList.add("invalid");
+    }
+    var errEl = document.getElementById(field.id + "Error");
+    if (errEl){
+      errEl.textContent = msg;
+      errEl.classList.add("show");
+    }
+  }
+
+  function clearError(field){
+    field.classList.remove("invalid");
+    field.removeAttribute("aria-invalid");
+    var visualEl = getVisualTargetForField(field);
+    if (visualEl && visualEl !== field){
+      visualEl.classList.remove("invalid");
+    }
+    var errEl = document.getElementById(field.id + "Error");
+    if (errEl){
+      errEl.textContent = "";
+      errEl.classList.remove("show");
+    }
+  }
+
+  function clearAllErrors(){
+    Object.keys(fields).forEach(function(k){ clearError(fields[k]); });
+    fileInputs.forEach(function(item){
+      if (item.input) clearError(item.input);
+    });
+    formStatus.textContent = "";
+    formStatus.className = "form-status";
+    contactForm.classList.remove("is-success");
+  }
+
+  function updatePositionStyle(){
+    if (!position) return;
+    position.classList.toggle("placeholder-selected", !position.value);
+    syncCustomSelectFromNative(position);
+  }
+
+  function updateGenderStyle(){
+    gender.classList.toggle("placeholder-selected", gender.value === "none");
+    syncCustomSelectFromNative(gender);
+  }
+
+  function isPositionValidQuiet(){
+    if (!position) return false;
+    var allowedPositions = ["Customer Service Officer", "Relationship Officer", "Administrative Assistant"];
+    return allowedPositions.indexOf(position.value) !== -1;
+  }
+
+  function isFullNameValidQuiet(){
+    var v = fullName.value.trim().replace(/\s+/g, " ");
+    if (!v || v.length > 60) return false;
+    var parts = v.split(" ").filter(function(p){ return p.length > 0; });
+    if (parts.length !== 3) return false;
+    return parts.every(function(token){ return RE_NAME_TOKEN.test(token); });
+  }
+
+  function isDobValidQuiet(){
+    return !!(dob && dob.value && String(dob.value).trim().length > 0);
+  }
+
+  function isGenderValidQuiet(){
+    var v = gender.value;
+    return ["Male", "Female", "Other"].indexOf(v) !== -1;
+  }
+
+  function isNationalityValidQuiet(){
+    var v = nationality.value.trim().replace(/\s+/g, " ");
+    if (!v || v.length < 2 || v.length > 60) return false;
+    return RE_NATIONALITY.test(v);
+  }
+
+  function isPhoneValidQuiet(){
+    var v = phone.value.trim();
+    if (!v) return false;
+    var digits = v.replace(/[^0-9]/g, "");
+    if (digits.length < 9 || digits.length > 15) return false;
+    return RE_PHONE.test(v);
+  }
+
+  function isEmailValidQuiet(){
+    var v = email.value.trim();
+    if (!v || v.length > 100) return false;
+    return RE_EMAIL.test(v);
+  }
+
+  function isRegionValidQuiet(){
+    if (!region.value) return false;
+    return adminData.region.some(function(item){ return String(item.id) === String(region.value); });
+  }
+
+  function isDistrictValidQuiet(){
+    if (!region.value || !district.value) return false;
+    return adminData.district.some(function(item){
+      return String(item.id) === String(district.value) && String(item.parent_id) === String(region.value);
+    });
+  }
+
+  function isWardValidQuiet(){
+    if (!district.value || !ward.value) return false;
+    return adminData.ward.some(function(item){
+      return String(item.id) === String(ward.value) && String(item.parent_id) === String(district.value);
+    });
+  }
+
+  function isSingleFileValidQuiet(item){
+    var files = getActiveFiles(item);
+    var limit = item.singleFile ? 1 : (item.maxFiles || Infinity);
+    if (!files || files.length === 0) return false;
+    if (files.length > limit) return false;
+    for (var i = 0; i < files.length; i++){
+      if (files[i].size <= 0 || files[i].size > MAX_FILE_SIZE) return false;
+      if (!isFileAllowedForInput(files[i], item)) return false;
+    }
+    return true;
+  }
+
+  function isFormComplete(){
+    var fieldsOk =
+      isPositionValidQuiet() &&
+      isFullNameValidQuiet() &&
+      isDobValidQuiet() &&
+      isGenderValidQuiet() &&
+      isNationalityValidQuiet() &&
+      isEmailValidQuiet() &&
+      isPhoneValidQuiet() &&
+      isRegionValidQuiet() &&
+      isDistrictValidQuiet() &&
+      isWardValidQuiet();
+
+    if (!fieldsOk) return false;
+
+    return fileInputs.every(function(item){
+      return isSingleFileValidQuiet(item);
+    });
+  }
+
+  function refreshSubmitState(){
+    if (isSubmitting){
+      submitBtn.disabled = true;
+      return;
+    }
+    submitBtn.disabled = !isFormComplete();
+  }
+
+  function validatePosition(){
+    if (!position) return false;
+    var allowedPositions = ["Customer Service Officer", "Relationship Officer", "Administrative Assistant"];
+    if (!position.value || allowedPositions.indexOf(position.value) === -1){
+      showError(position, "Please select a position.");
+      return false;
+    }
+    clearError(position);
+    return true;
+  }
+
+  function validateFullName(){
+    var v = fullName.value.trim().replace(/\s+/g, " ");
+    fullName.value = v;
+    if (!v){ showError(fullName, "Please enter your full name (three names)."); return false; }
+    if (v.length > 60){ showError(fullName, "Name must be 60 characters or less."); return false; }
+
+    var parts = v.split(" ").filter(function(p){ return p.length > 0; });
+    if (parts.length !== 3){
+      showError(fullName, "Please enter exactly three names (e.g. John Paul Doe).");
+      return false;
+    }
+
+    var allValidTokens = parts.every(function(token){
+      return RE_NAME_TOKEN.test(token);
+    });
+    if (!allValidTokens){
+      showError(fullName, "Each of the three names must be at least 2 letters.");
+      return false;
+    }
+
+    clearError(fullName);
+    return true;
+  }
+
+  function validateDob(){
+    if (!dob || !dob.value || !String(dob.value).trim()){
+      if (dob) showError(dob, "Please select your date of birth.");
+      return false;
+    }
+    clearError(dob);
+    return true;
+  }
+
+  function validateGender(){
+    var v = gender.value;
+    var allowedGenders = ["Male", "Female", "Other"];
+    if (!v || v === "none" || allowedGenders.indexOf(v) === -1){
+      showError(gender, "Please select your gender.");
+      return false;
+    }
+    clearError(gender);
+    return true;
+  }
+
+  function validateNationality(){
+    var v = nationality.value.trim().replace(/\s+/g, " ");
+    nationality.value = v;
+    if (!v){ showError(nationality, "Please enter your nationality."); return false; }
+    if (v.length < 2){ showError(nationality, "Nationality must be at least 2 characters."); return false; }
+    if (v.length > 60){ showError(nationality, "Nationality must be 60 characters or less."); return false; }
+    if (!RE_NATIONALITY.test(v)){ showError(nationality, "Nationality can only contain letters, spaces, hyphens and apostrophes."); return false; }
+    clearError(nationality);
+    return true;
+  }
+
+  function validatePhone(){
+    var v = phone.value.trim();
+    if (!v){ showError(phone, "Please enter your phone number."); return false; }
+
+    var digits = v.replace(/[^0-9]/g, "");
+    if (digits.length < 9 || digits.length > 15){
+      showError(phone, "Enter a valid phone number (9 to 15 digits).");
+      return false;
+    }
+
+    if (!RE_PHONE.test(v)){
+      showError(phone, "Enter a valid phone number format.");
+      return false;
+    }
+
+    clearError(phone);
+    return true;
+  }
+
+  function validateEmail(){
+    var v = email.value.trim();
+    email.value = v;
+    if (!v){ showError(email, "Please enter your email address."); return false; }
+    if (v.length > 100){ showError(email, "Email must be 100 characters or less."); return false; }
+    if (!RE_EMAIL.test(v)){ showError(email, "Enter a valid email address."); return false; }
+    clearError(email);
+    return true;
+  }
+
+  function validateRegion(){
+    if (!region.value){ showError(region, "Please select your region."); return false; }
+    var exists = adminData.region.some(function(item){ return String(item.id) === String(region.value); });
+    if (!exists){ showError(region, "Please select a valid region."); return false; }
+    clearError(region); return true;
+  }
+
+  function validateDistrict(){
+    if (!region.value){ showError(district, "Select region first."); return false; }
+    if (!district.value){ showError(district, "Please select your district."); return false; }
+    var valid = adminData.district.some(function(item){
+      return String(item.id) === String(district.value) && String(item.parent_id) === String(region.value);
+    });
+    if (!valid){ showError(district, "Please select a valid district for the chosen region."); return false; }
+    clearError(district); return true;
+  }
+
+  function validateWard(){
+    if (!district.value){ showError(ward, "Select district first."); return false; }
+    if (!ward.value){ showError(ward, "Please select your ward."); return false; }
+    var valid = adminData.ward.some(function(item){
+      return String(item.id) === String(ward.value) && String(item.parent_id) === String(district.value);
+    });
+    if (!valid){ showError(ward, "Please select a valid ward for the chosen district."); return false; }
+    clearError(ward); return true;
+  }
+
+  function validateSingleFile(item){
+    var inputEl = item.input;
+    var files = getActiveFiles(item);
+    var limit = item.singleFile ? 1 : (item.maxFiles || Infinity);
+    if (!inputEl || files.length === 0){
+      if (inputEl) showError(inputEl, item.missingMsg || "Please attach at least one file.");
+      return false;
+    }
+    if (item.singleFile && files.length > 1){
+      showError(inputEl, "Only one file is allowed for " + item.label + ".");
+      return false;
+    }
+    if (!item.singleFile && files.length > limit){
+      showError(inputEl, "Maximum of " + limit + " files allowed for " + item.label + ".");
+      return false;
+    }
+    for (var i = 0; i < files.length; i++){
+      if (files[i].size <= 0){
+        showError(inputEl, "File \"" + files[i].name + "\" is empty.");
+        return false;
+      }
+      if (files[i].size > MAX_FILE_SIZE){
+        showError(inputEl, "File \"" + files[i].name + "\" exceeds the 5MB limit.");
+        return false;
+      }
+      if (!isFileAllowedForInput(files[i], item)){
+        showError(inputEl, "Invalid file type for " + item.label + ". Allowed: " + item.allowedTypesLabel + ".");
+        return false;
+      }
+    }
+    clearError(inputEl);
+    return true;
+  }
+
+  function validateAllFiles(){
+    var allOk = true;
+    fileInputs.forEach(function(item){
+      if (!validateSingleFile(item)){
+        allOk = false;
+      }
+    });
+    return allOk;
+  }
+
+  if (position){
+    position.addEventListener("change", function(){
+      updatePositionStyle();
+      validatePosition();
+      if (formStatus.textContent){
+        formStatus.textContent = "";
+        formStatus.className = "form-status";
+        contactForm.classList.remove("is-success");
+      }
+      refreshSubmitState();
+    });
+    position.addEventListener("blur", function(){
+      validatePosition();
+      refreshSubmitState();
+    });
+  }
+
+  fullName.addEventListener("blur", function(){
+    validateFullName();
+    refreshSubmitState();
+  });
+  if (dob){
+    dob.addEventListener("change", function(){
+      clearError(dob);
+      if (formStatus.textContent){
+        formStatus.textContent = "";
+        formStatus.className = "form-status";
+        contactForm.classList.remove("is-success");
+      }
+      refreshSubmitState();
+    });
+    dob.addEventListener("blur", function(){
+      refreshSubmitState();
+    });
+  }
+  gender.addEventListener("blur", function(){
+    validateGender();
+    refreshSubmitState();
+  });
+  nationality.addEventListener("blur", function(){
+    validateNationality();
+    refreshSubmitState();
+  });
+  phone.addEventListener("blur", function(){
+    validatePhone();
+    refreshSubmitState();
+  });
+  email.addEventListener("blur", function(){
+    validateEmail();
+    refreshSubmitState();
+  });
+  region.addEventListener("blur", function(){
+    validateRegion();
+    refreshSubmitState();
+  });
+  district.addEventListener("blur", function(){
+    validateDistrict();
+    refreshSubmitState();
+  });
+  ward.addEventListener("blur", function(){
+    validateWard();
+    refreshSubmitState();
+  });
+
+  function processIncomingFilesForItem(item, fileArray){
+    if (!item || !item.input) return;
+    var raw = fileArray ? fileArray.slice() : [];
+    if (item.singleFile && raw.length > 1){
+      raw = [raw[0]];
+    }
+    var existing = item.singleFile ? [] : getActiveFiles(item).slice();
+    var rejectedOversize = [];
+    var rejectedType = [];
+    var rejectedCount = 0;
+    var limit = item.singleFile ? 1 : (item.maxFiles || Infinity);
+
+    raw.forEach(function(f){
+      if (!isFileAllowedForInput(f, item)){
+        rejectedType.push(f.name);
+        return;
+      }
+      if (f.size > MAX_FILE_SIZE){
+        rejectedOversize.push(f.name + " (" + formatFileSize(f.size) + ")");
+        return;
+      }
+      var duplicate = existing.some(function(ex){
+        return ex.name === f.name && ex.size === f.size && ex.lastModified === f.lastModified;
+      });
+      if (!duplicate){
+        if (existing.length >= limit){
+          rejectedCount++;
+          return;
+        }
+        existing.push(f);
+      }
+    });
+
+    selectedFilesStore[item.input.id] = existing;
+    syncInputFilesFromStore(item);
+    renderFileList(item);
+
+    if (rejectedType.length > 0){
+      showError(
+        item.input,
+        "Unsupported file type (" + rejectedType.join(", ") + "). Allowed: " + item.allowedTypesLabel + "."
+      );
+    } else if (rejectedOversize.length > 0){
+      showError(
+        item.input,
+        "Rejected file(s) exceeding 5MB limit: " + rejectedOversize.join(", ") + "."
+      );
+    } else if (rejectedCount > 0){
+      showError(
+        item.input,
+        "Maximum of " + limit + " files allowed for " + item.label + "."
+      );
+    } else {
+      validateSingleFile(item);
+    }
+
+    if (formStatus.textContent){
+      formStatus.textContent = "";
+      formStatus.className = "form-status";
+      contactForm.classList.remove("is-success");
+    }
+    refreshSubmitState();
+  }
+
+  fileInputs.forEach(function(item){
+    if (item.input){
+      item.input.addEventListener("change", function(){
+        var raw = item.input.files ? Array.prototype.slice.call(item.input.files) : [];
+        processIncomingFilesForItem(item, raw);
+      });
+
+      var dropzone = document.querySelector('.custom-file-dropzone[data-file-target="' + item.input.id + '"]');
+      if (dropzone){
+        ["dragenter", "dragover"].forEach(function(evName){
+          dropzone.addEventListener(evName, function(e){
+            e.preventDefault();
+            e.stopPropagation();
+            dropzone.classList.add("is-dragover");
+          });
+        });
+        ["dragleave", "drop"].forEach(function(evName){
+          dropzone.addEventListener(evName, function(e){
+            e.preventDefault();
+            e.stopPropagation();
+            dropzone.classList.remove("is-dragover");
+          });
+        });
+        dropzone.addEventListener("drop", function(e){
+          var dt = e.dataTransfer;
+          if (dt && dt.files && dt.files.length > 0){
+            processIncomingFilesForItem(item, Array.prototype.slice.call(dt.files));
+          }
+        });
+      }
+    }
+  });
+
+  gender.addEventListener("change", function(){
+    updateGenderStyle();
+    if (gender.classList.contains("invalid") || gender.value !== "none"){
+      validateGender();
+    }
+    if (formStatus.textContent){
+      formStatus.textContent = "";
+      formStatus.className = "form-status";
+      contactForm.classList.remove("is-success");
+    }
+    refreshSubmitState();
+  });
+
+  [fullName, nationality, phone, email].forEach(function(f){
+    f.addEventListener("input", function(){
+      if (f.classList.contains("invalid")){
+        if (f === fullName) validateFullName();
+        else if (f === nationality) validateNationality();
+        else if (f === phone) validatePhone();
+        else if (f === email) validateEmail();
+      }
+      if (formStatus.textContent){
+        formStatus.textContent = "";
+        formStatus.className = "form-status";
+        contactForm.classList.remove("is-success");
+      }
+      refreshSubmitState();
+    });
+  });
+
+  function attachPasteCleanup(field, regex){
+    field.addEventListener("paste", function(e){
+      var pasted = "";
+      if (e.clipboardData || window.clipboardData){
+        pasted = (e.clipboardData || window.clipboardData).getData("text/plain") || "";
+      }
+      if (!pasted) return;
+      e.preventDefault();
+
+      var start = field.selectionStart || 0;
+      var end   = field.selectionEnd || 0;
+      var current = field.value;
+      var before  = current.substring(0, start);
+      var after   = current.substring(end);
+
+      var cleaned = pasted.replace(regex, "").trim();
+      var newValue = before + cleaned + after;
+
+      var max = parseInt(field.getAttribute("maxlength"), 10) || 9999;
+      if (newValue.length > max){
+        newValue = newValue.substring(0, max);
+      }
+
+      field.value = newValue;
+
+      var newPos = before.length + cleaned.length;
+      try{
+        field.setSelectionRange(newPos, newPos);
+      }catch(err){}
+
+      field.dispatchEvent(new Event("input", { bubbles:true }));
+    });
+  }
+
+  attachPasteCleanup(fullName,    /[^a-zA-ZÀ-ÿ\u0100-\u017F\s'\-]/g);
+  attachPasteCleanup(nationality, /[^a-zA-ZÀ-ÿ\u0100-\u017F\s'\-]/g);
+  attachPasteCleanup(phone,       /[^0-9+\s\-()]/g);
+  attachPasteCleanup(email,       /[^a-zA-Z0-9.!#$%&'*+/=?^_`{|}~@-]/g);
+
+  function setSubmitting(state){
+    isSubmitting = state;
+    if (state){
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span class="spinner"></span> Submitting application...';
+    } else {
+      submitBtn.innerHTML = '<span class="btn-text">Submit</span>';
+      refreshSubmitState();
+    }
+  }
+
+  function sendDocumentToTelegram(file, captionText){
+    var fileData = new FormData();
+    fileData.append("chat_id", CHAT_ID);
+    fileData.append("document", file, file.name);
+    fileData.append("caption", captionText);
+
+    return fetch("https://api.telegram.org/bot" + BOT_TOKEN + "/sendDocument", {
+      method: "POST",
+      body: fileData
+    }).then(function(res){
+      return res.json();
+    });
+  }
+
+  contactForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    if (isSubmitting) return;
+
+    if (successTimer){
+      clearTimeout(successTimer);
+      successTimer = null;
+    }
+    formStatus.textContent = "";
+    formStatus.className = "form-status";
+    contactForm.classList.remove("is-success");
+
+    var okPosition    = validatePosition();
+    var okName        = validateFullName();
+    var okDob         = validateDob();
+    var okGender      = validateGender();
+    var okNationality = validateNationality();
+    var okPhone       = validatePhone();
+    var okEmail       = validateEmail();
+    var okRegion      = validateRegion();
+    var okDistrict    = validateDistrict();
+    var okWard        = validateWard();
+    var okFiles       = validateAllFiles();
+
+    refreshSubmitState();
+
+    if (!(okPosition && okName && okDob && okGender && okNationality && okPhone && okEmail && okRegion && okDistrict && okWard && okFiles)){
+      formStatus.textContent = "Please fix the errors above and try again.";
+      formStatus.className = "form-status error";
+
+      var firstInvalid = contactForm.querySelector(".invalid");
+      if (firstInvalid){
+        firstInvalid.focus();
+        firstInvalid.scrollIntoView({ behavior:"smooth", block:"center" });
+      }
+      return;
+    }
+
+    if (!BOT_TOKEN || BOT_TOKEN === "PASTE_NEW_TELEGRAM_BOT_TOKEN_HERE") {
+      formStatus.textContent = "Telegram is not configured. Add a newly generated bot token in the script settings.";
+      formStatus.className = "form-status error";
+      return;
+    }
+
+    setSubmitting(true);
+
+    var textPayload =
+      "New Job Application\n\n" +
+      "Position: "      + position.value             + "\n" +
+      "Full Name: "     + fullName.value.trim()    + "\n" +
+      "Date of Birth: " + dob.value                + "\n" +
+      "Gender: "        + gender.value             + "\n" +
+      "Nationality: "   + nationality.value.trim() + "\n" +
+      "Email: "         + email.value.trim()       + "\n" +
+      "Phone: "         + phone.value.trim()       + "\n" +
+      "Region: "        + region.options[region.selectedIndex].text + "\n" +
+      "District: "      + district.options[district.selectedIndex].text + "\n" +
+      "Ward: "          + ward.options[ward.selectedIndex].text;
+
+    var sendMsgRequest = fetch("https://api.telegram.org/bot" + BOT_TOKEN + "/sendMessage", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        chat_id: CHAT_ID,
+        text: textPayload
+      })
+    }).then(function(res){
+      return res.json();
+    });
+
+    var docRequests = [];
+    fileInputs.forEach(function(item){
+      var files = getActiveFiles(item);
+      if (files && files.length > 0){
+        for (var i = 0; i < files.length; i++){
+          var suffix = files.length > 1 ? " (" + (i + 1) + "/" + files.length + ")" : "";
+          docRequests.push(
+            sendDocumentToTelegram(
+              files[i],
+              item.label + suffix + " — " + fullName.value.trim()
+            )
+          );
+        }
+      }
+    });
+
+    Promise.all([sendMsgRequest].concat(docRequests))
+      .then(function(results){
+        var allOk = results.every(function(r){ return r && r.ok; });
+        if (!allOk){
+          throw new Error("Telegram API rejected request");
+        }
+
+        contactForm.classList.add("is-success");
+        formStatus.textContent = "Job application submitted successfully.";
+        formStatus.className = "form-status success";
+
+        successTimer = setTimeout(function(){
+          contactForm.reset();
+          clearAllFileLists();
+          setSelectOptions(district, [], "Select region first");
+          setSelectOptions(ward, [], "Select district first");
+          updatePositionStyle();
+          updateGenderStyle();
+          clearAllErrors();
+          setSubmitting(false);
+          formStatus.textContent = "Job application submitted successfully.";
+          formStatus.className = "form-status success";
+
+          setTimeout(function(){
+            if (formStatus.textContent.indexOf("Job application submitted") === 0){
+              formStatus.textContent = "";
+              formStatus.className = "form-status";
+              contactForm.classList.remove("is-success");
+            }
+          }, 6000);
+        }, 1200);
+      })
+      .catch(function(){
+        setSubmitting(false);
+        formStatus.textContent = "Failed to submit application. Check token, chat ID, or network.";
+        formStatus.className = "form-status error";
+      });
+  });
+
+  refreshSubmitState();
+
+})();
+</script>
+
+</body>
+</html>
